@@ -1,0 +1,72 @@
+[
+  {
+    "id": "overview",
+    "title": "研究总览",
+    "group": "研究基础",
+    "summary": "机器人业务、端边云架构与研究边界",
+    "path": "research/overview.md"
+  },
+  {
+    "id": "baseline",
+    "title": "NR / 6G 技术基线",
+    "group": "研究基础",
+    "summary": "现有机制、候选机制与差距",
+    "path": "research/baseline.md"
+  },
+  {
+    "id": "track-a",
+    "title": "A · UL-centric Radio",
+    "group": "核心研究",
+    "summary": "SBFD、SCMC、MIMO、覆盖与载波激活",
+    "path": "research/track-a.md"
+  },
+  {
+    "id": "track-b",
+    "title": "B · Deadline-aware PHY",
+    "group": "核心研究",
+    "summary": "SR/UCI、HARQ 有效期、CG 与 DCI",
+    "path": "research/track-b.md"
+  },
+  {
+    "id": "track-c",
+    "title": "C · Inference-aware Radio",
+    "group": "核心研究",
+    "summary": "事务调度、条件响应、WUS、预测资源",
+    "path": "research/track-c.md"
+  },
+  {
+    "id": "groups",
+    "title": "工作组与规范落点",
+    "group": "标准化",
+    "summary": "SA、RAN、CT 分工及 PHY/MAC 信号映射",
+    "path": "research/groups.md"
+  },
+  {
+    "id": "evidence",
+    "title": "标准与证据登记册",
+    "group": "标准化",
+    "summary": "原始标准入口、TDoc 待核查队列",
+    "path": "research/evidence.md"
+  },
+  {
+    "id": "patents",
+    "title": "专利与 Prior Art",
+    "group": "标准化",
+    "summary": "初步公开检索、重复性风险与查新流程",
+    "path": "research/patents.md"
+  },
+  {
+    "id": "evaluation",
+    "title": "评估体系与实验计划",
+    "group": "实验室",
+    "summary": "业务模型、基线、KPI 与实验矩阵",
+    "path": "research/evaluation.md"
+  },
+  {
+    "id": "roadmap",
+    "title": "Roadmap 与研究规范",
+    "group": "实验室",
+    "summary": "演进里程碑、贡献模板与仓库治理",
+    "path": "research/roadmap.md"
+  }
+]

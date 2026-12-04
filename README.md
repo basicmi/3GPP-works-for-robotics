@@ -1,3 +1,30 @@
 # 3GPP Works for Robotics
 
-Independent research on NR and 6G radio interfaces for robotics and closed-loop AI services. Initial research portal and reproducible experiment infrastructure are developed through pull requests.
+面向具身智能与闭环 AI 服务的 NR / 6G PHY/MAC 独立研究。非 3GPP 官方项目。
+
+- Research portal (after Pages setup): https://basicmi.github.io/3GPP-works-for-robotics/
+- [研究总览](docs/research/overview.md) · [NR/6G 基线](docs/research/baseline.md) · [A UL-centric](docs/research/track-a.md) · [B Deadline-aware](docs/research/track-b.md) · [C Inference-aware](docs/research/track-c.md)
+- [工作组](docs/research/groups.md) · [证据登记册](docs/research/evidence.md) · [专利](docs/research/patents.md) · [实验](docs/research/evaluation.md) · [Roadmap](docs/research/roadmap.md)
+
+## Repository layout
+
+- docs/: GitHub Pages site, canonical Markdown, catalog and assets
+- sim/: executable analytical starter and future event/link/system simulators
+- data/: provenance rules and synthetic reference scenario
+- experiments/: experiment registry and reproducibility requirements
+- contributions/: candidate contribution template, not official submissions
+- tests/: validation and unit tests
+
+## Local preview
+
+Run from repository root: python3 -m http.server 8000 ; open http://localhost:8000/docs/ . No frontend dependencies or build step.
+
+## Validation
+
+Run python3 -m unittest discover -s tests -v and node --check docs/assets/app.js .
+
+## GitHub Pages
+
+Settings → Pages → Build and deployment → Deploy from a branch → main → /docs → Save. Wait for GitHub deployment and verify the URL. This repository cannot enable Pages from file changes alone. See [Roadmap](docs/research/roadmap.md).
+
+Public research notes: proposals, examples and patent leads remain unvalidated; do not publish unpublished claim details or confidential material without IP review. No license selected yet.

@@ -1,0 +1,13 @@
+{
+  "schema_version": "0.1",
+  "id": "R1-action-chunk",
+  "provenance": "synthetic",
+  "description": "Illustrative conversation scenario; not measured or standardized",
+  "actions_remaining": 5,
+  "action_step_ms": 20,
+  "ul_ms": 15,
+  "compute_ms": 60,
+  "dl_ms": 5,
+  "guard_ms": 0,
+  "observation_mb": 1
+}
