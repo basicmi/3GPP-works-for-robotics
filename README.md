@@ -6,6 +6,11 @@
 - [研究总览](docs/research/overview.md) · [NR/6G 基线](docs/research/baseline.md) · [A UL-centric](docs/research/track-a.md) · [B Deadline-aware](docs/research/track-b.md) · [C Inference-aware](docs/research/track-c.md)
 - [工作组](docs/research/groups.md) · [证据登记册](docs/research/evidence.md) · [专利](docs/research/patents.md) · [实验](docs/research/evaluation.md) · [Roadmap](docs/research/roadmap.md)
 
+## V0.2.4 Procedure Studio
+
+- Seven procedures, 21 explanatory paths and 101 ordered events in docs/data/procedures.json. NR baseline, candidate and exception paths; step/play controls, actor state snapshots, source links and module deep links.
+- Route #procedures or #procedure/harq. These are deterministic explanatory sequences, not normative protocol traces, executable state machines or performance simulation.
+
 ## V0.2.3 Technology Explorer
 
 - Ten-module NR vs. 6G comparison, gaps, candidate mechanisms, falsification gates and evaluation KPIs in docs/data/technology-matrix.json.
