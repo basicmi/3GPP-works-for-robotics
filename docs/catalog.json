@@ -42,6 +42,13 @@
     "path": "research/technology-matrix.md"
   },
   {
+    "id": "procedure-notes",
+    "title": "PHY/MAC 过程研究说明",
+    "group": "标准化",
+    "summary": "七类解释性时序、异常路径与数据边界",
+    "path": "research/procedure-studio.md"
+  },
+  {
     "id": "groups",
     "title": "工作组与规范落点",
     "group": "标准化",

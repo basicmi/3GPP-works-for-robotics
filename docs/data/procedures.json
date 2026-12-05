@@ -1,0 +1,1537 @@
+{
+  "schema_version": "0.2.4",
+  "note": "Deterministic explanatory paths, not normative message traces, real timing, executable radio protocol or simulation. Candidate and exception paths are hypotheses. State snapshots are illustrative.",
+  "actors": [
+    {
+      "id": "ue",
+      "label": "Robot UE"
+    },
+    {
+      "id": "ran",
+      "label": "RAN / gNB"
+    },
+    {
+      "id": "edge",
+      "label": "Edge AI"
+    }
+  ],
+  "procedures": [
+    {
+      "id": "ul-access",
+      "title": "UL Access / Predictive SR",
+      "module": "ul-control",
+      "research_ids": [
+        "B1",
+        "C3"
+      ],
+      "experiment_ids": [
+        "E05",
+        "E11"
+      ],
+      "evidence_ids": [
+        "NR-001",
+        "NR-003",
+        "TD-007",
+        "IP-005"
+      ],
+      "baseline": "NR SR/grant/BSR：示意未配置可用 grant 的场景；BSR 可与数据复用，不一定需要额外 grant。",
+      "candidate": "未来数据到达前申请候选资源；具体预测 SR 字段和资源有效期待研究。",
+      "paths": [
+        {
+          "id": "nr",
+          "title": "NR · 动态请求",
+          "outcome": "数据送达",
+          "steps": [
+            {
+              "from": "ue",
+              "to": "ue",
+              "signal": "Data ready",
+              "layer": "Application",
+              "detail": "数据进入缓冲；已有 grant 时可跳过请求。",
+              "state": {
+                "ue": "Buffered",
+                "ran": "Idle",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ue",
+              "to": "ran",
+              "signal": "SR / PUCCH",
+              "layer": "PHY/MAC",
+              "detail": "请求资源，不在本例的 SR 中表达完整 buffer size。",
+              "state": {
+                "ue": "SR pending",
+                "ran": "Request received",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ran",
+              "to": "ue",
+              "signal": "UL grant / DCI",
+              "layer": "PHY",
+              "detail": "调度 PUSCH。",
+              "state": {
+                "ue": "Granted",
+                "ran": "Grant issued",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ue",
+              "to": "ran",
+              "signal": "PUSCH · BSR + data",
+              "layer": "MAC/PHY",
+              "detail": "MAC 选择数据和 BSR；假设 grant 足够。",
+              "state": {
+                "ue": "Sent",
+                "ran": "Data received",
+                "edge": "—"
+              }
+            }
+          ]
+        },
+        {
+          "id": "candidate",
+          "title": "候选 · 预测命中",
+          "outcome": "资源准备与计算重叠",
+          "steps": [
+            {
+              "from": "ue",
+              "to": "ue",
+              "signal": "Encoder running",
+              "layer": "Application",
+              "detail": "本地计算尚未完成，预计数据就绪窗口。",
+              "state": {
+                "ue": "Computing",
+                "ran": "Idle",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ue",
+              "to": "ran",
+              "signal": "Predictive request",
+              "layer": "PHY/MAC",
+              "detail": "候选量化窗口、预计大小；不预设新的 PUCCH 波形。",
+              "state": {
+                "ue": "Computing",
+                "ran": "Prediction received",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ran",
+              "to": "ue",
+              "signal": "Conditional UL window",
+              "layer": "PHY/MAC",
+              "detail": "配置资源候选及使用条件。",
+              "state": {
+                "ue": "Window configured",
+                "ran": "Resources prepared",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ue",
+              "to": "ue",
+              "signal": "Data ready",
+              "layer": "Application",
+              "detail": "计算在窗口内完成。",
+              "state": {
+                "ue": "Buffered",
+                "ran": "Resources prepared",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ue",
+              "to": "ran",
+              "signal": "PUSCH",
+              "layer": "PHY",
+              "detail": "使用已授权资源。",
+              "state": {
+                "ue": "Sent",
+                "ran": "Data received",
+                "edge": "—"
+              }
+            }
+          ]
+        },
+        {
+          "id": "exception",
+          "title": "异常 · 预测超时",
+          "outcome": "释放旧窗口，回退动态请求",
+          "steps": [
+            {
+              "from": "ue",
+              "to": "ran",
+              "signal": "Predictive request",
+              "layer": "PHY/MAC",
+              "detail": "预测未来数据。",
+              "state": {
+                "ue": "Computing",
+                "ran": "Prediction received",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ran",
+              "to": "ue",
+              "signal": "UL window",
+              "layer": "PHY/MAC",
+              "detail": "建立有限有效期。",
+              "state": {
+                "ue": "Window configured",
+                "ran": "Resources prepared",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ue",
+              "to": "ue",
+              "signal": "Window expired",
+              "layer": "MAC",
+              "detail": "未生成数据，不得在过期资源发送。",
+              "state": {
+                "ue": "Computing",
+                "ran": "Expiry expected",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ran",
+              "to": "ran",
+              "signal": "Release window",
+              "layer": "MAC",
+              "detail": "按共同有效期释放；假设双方配置一致。",
+              "state": {
+                "ue": "Computing",
+                "ran": "Released",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ue",
+              "to": "ran",
+              "signal": "SR after data ready",
+              "layer": "PHY/MAC",
+              "detail": "实际数据产生后走常规请求。",
+              "state": {
+                "ue": "Buffered",
+                "ran": "Request received",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ran",
+              "to": "ue",
+              "signal": "New grant",
+              "layer": "PHY",
+              "detail": "重新授权。",
+              "state": {
+                "ue": "Granted",
+                "ran": "Grant issued",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ue",
+              "to": "ran",
+              "signal": "PUSCH",
+              "layer": "PHY",
+              "detail": "发送数据。",
+              "state": {
+                "ue": "Sent",
+                "ran": "Data received",
+                "edge": "—"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "configured-grant",
+      "title": "Configured Grant / Elastic CG",
+      "module": "scheduling",
+      "research_ids": [
+        "B4",
+        "C3"
+      ],
+      "experiment_ids": [
+        "E07",
+        "E11"
+      ],
+      "evidence_ids": [
+        "NR-004",
+        "NR-007",
+        "TD-004"
+      ],
+      "baseline": "已配置 CG 允许 UE 按配置在适用 occasion 发送；XR 多 occasion 作为强基线。",
+      "candidate": "研究动态有效窗口和候选资源，专属或共享资源需明确。",
+      "paths": [
+        {
+          "id": "nr",
+          "title": "NR · 已配置 CG",
+          "outcome": "使用周期资源",
+          "steps": [
+            {
+              "from": "ran",
+              "to": "ue",
+              "signal": "CG configuration",
+              "layer": "RRC/MAC",
+              "detail": "预先配置资源；具体类型及激活过程省略。",
+              "state": {
+                "ue": "Configured",
+                "ran": "CG reserved",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ue",
+              "to": "ue",
+              "signal": "Data ready",
+              "layer": "Application",
+              "detail": "等待下一可用 occasion。",
+              "state": {
+                "ue": "Buffered",
+                "ran": "CG reserved",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ue",
+              "to": "ran",
+              "signal": "CG PUSCH",
+              "layer": "PHY/MAC",
+              "detail": "在授权 occasion 发送。",
+              "state": {
+                "ue": "Sent",
+                "ran": "Received",
+                "edge": "—"
+              }
+            }
+          ]
+        },
+        {
+          "id": "candidate",
+          "title": "候选 · 弹性窗口",
+          "outcome": "选择已授权 occasion",
+          "steps": [
+            {
+              "from": "ran",
+              "to": "ue",
+              "signal": "Elastic CG profile",
+              "layer": "RRC/MAC",
+              "detail": "候选窗口及专属资源集合。",
+              "state": {
+                "ue": "Configured",
+                "ran": "Window allocated",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ue",
+              "to": "ue",
+              "signal": "Burst ready",
+              "layer": "Application",
+              "detail": "实际数据提前就绪。",
+              "state": {
+                "ue": "Buffered",
+                "ran": "Window allocated",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ue",
+              "to": "ran",
+              "signal": "Selected occasion",
+              "layer": "PHY/MAC",
+              "detail": "使用规则允许的候选资源。",
+              "state": {
+                "ue": "Sent",
+                "ran": "Received",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ue",
+              "to": "ran",
+              "signal": "Unused resource indication",
+              "layer": "MAC",
+              "detail": "候选释放剩余机会；需保证生效时序。",
+              "state": {
+                "ue": "Complete",
+                "ran": "Resources reclaimed",
+                "edge": "—"
+              }
+            }
+          ]
+        },
+        {
+          "id": "exception",
+          "title": "异常 · 窗口不满足",
+          "outcome": "动态调度回退",
+          "steps": [
+            {
+              "from": "ran",
+              "to": "ue",
+              "signal": "Elastic CG profile",
+              "layer": "RRC/MAC",
+              "detail": "预配置有限窗口。",
+              "state": {
+                "ue": "Configured",
+                "ran": "Window allocated",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ue",
+              "to": "ue",
+              "signal": "Late burst",
+              "layer": "Application",
+              "detail": "数据就绪时窗口已过。",
+              "state": {
+                "ue": "Buffered",
+                "ran": "Window expired",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ue",
+              "to": "ran",
+              "signal": "SR",
+              "layer": "PHY/MAC",
+              "detail": "不用已过期 CG。",
+              "state": {
+                "ue": "Request pending",
+                "ran": "Request received",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ran",
+              "to": "ue",
+              "signal": "Dynamic grant",
+              "layer": "PHY",
+              "detail": "常规授权。",
+              "state": {
+                "ue": "Granted",
+                "ran": "Grant issued",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ue",
+              "to": "ran",
+              "signal": "PUSCH",
+              "layer": "PHY",
+              "detail": "发送实际数据。",
+              "state": {
+                "ue": "Sent",
+                "ran": "Received",
+                "edge": "—"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "harq",
+      "title": "HARQ / TB Validity",
+      "module": "harq",
+      "research_ids": [
+        "B2",
+        "A2",
+        "C4"
+      ],
+      "experiment_ids": [
+        "E06",
+        "E12"
+      ],
+      "evidence_ids": [
+        "NR-002",
+        "NR-001",
+        "IP-003",
+        "IP-004"
+      ],
+      "baseline": "示意 UL HARQ：gNB 解码失败后通过重传 grant 指示后续传输；不虚构 NR UL 独立 ACK/NACK 信道。",
+      "candidate": "显式有效期或 abort 需证明比调度器停止重传更有价值，并保证 NDI、软缓冲和进程复用一致。",
+      "paths": [
+        {
+          "id": "nr",
+          "title": "NR · 重传成功",
+          "outcome": "同一 TB 重传",
+          "steps": [
+            {
+              "from": "ran",
+              "to": "ue",
+              "signal": "UL grant · NDI",
+              "layer": "PHY",
+              "detail": "新 TB 调度，NDI 按相关进程规则处理。",
+              "state": {
+                "ue": "New TB",
+                "ran": "Awaiting TB",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ue",
+              "to": "ran",
+              "signal": "PUSCH · RV0",
+              "layer": "PHY",
+              "detail": "首次传输；本例 CRC 失败。",
+              "state": {
+                "ue": "TB retained",
+                "ran": "CRC fail / soft buffer",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ran",
+              "to": "ue",
+              "signal": "Retransmission grant",
+              "layer": "PHY/MAC",
+              "detail": "指示同一进程重传；示意 RV2。",
+              "state": {
+                "ue": "Retransmit",
+                "ran": "Soft buffer retained",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ue",
+              "to": "ran",
+              "signal": "PUSCH · RV2",
+              "layer": "PHY",
+              "detail": "软合并后成功。",
+              "state": {
+                "ue": "Await next grant",
+                "ran": "Decoded",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ran",
+              "to": "ue",
+              "signal": "New-data grant",
+              "layer": "PHY/MAC",
+              "detail": "后续新数据指示区分旧 TB；细节依配置。",
+              "state": {
+                "ue": "New TB context",
+                "ran": "Old TB complete",
+                "edge": "—"
+              }
+            }
+          ]
+        },
+        {
+          "id": "candidate",
+          "title": "候选 · 有效期结束",
+          "outcome": "双方按约定释放",
+          "steps": [
+            {
+              "from": "ran",
+              "to": "ue",
+              "signal": "Grant + validity profile",
+              "layer": "PHY/MAC",
+              "detail": "候选：配置共同有效时间参考。",
+              "state": {
+                "ue": "New TB",
+                "ran": "Awaiting TB",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ue",
+              "to": "ran",
+              "signal": "PUSCH · RV0",
+              "layer": "PHY",
+              "detail": "本例解码失败。",
+              "state": {
+                "ue": "TB retained",
+                "ran": "CRC fail / soft buffer",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ran",
+              "to": "ran",
+              "signal": "Deadline feasibility check",
+              "layer": "Scheduler",
+              "detail": "下次可用重传已超过期限。",
+              "state": {
+                "ue": "TB retained",
+                "ran": "No useful retry",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ran",
+              "to": "ue",
+              "signal": "Abort / expiry indication",
+              "layer": "PHY/MAC",
+              "detail": "候选信令，需明确可靠性及作用域。",
+              "state": {
+                "ue": "Abort received",
+                "ran": "Abort pending",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ue",
+              "to": "ran",
+              "signal": "Abort confirmation",
+              "layer": "MAC",
+              "detail": "示意显式确认方案；并非既定标准。",
+              "state": {
+                "ue": "Released",
+                "ran": "Released",
+                "edge": "—"
+              }
+            }
+          ]
+        },
+        {
+          "id": "exception",
+          "title": "异常 · 取消指示丢失",
+          "outcome": "保持旧上下文直到同步恢复",
+          "steps": [
+            {
+              "from": "ue",
+              "to": "ran",
+              "signal": "PUSCH · RV0",
+              "layer": "PHY",
+              "detail": "假设有效期已配置，解码失败。",
+              "state": {
+                "ue": "TB retained",
+                "ran": "CRC fail / soft buffer",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ran",
+              "to": "ue",
+              "signal": "Abort indication · lost",
+              "layer": "PHY/MAC",
+              "detail": "本例控制丢失；双方不可假设已同步释放。",
+              "state": {
+                "ue": "TB retained",
+                "ran": "Abort pending",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ran",
+              "to": "ran",
+              "signal": "Confirmation timeout",
+              "layer": "MAC",
+              "detail": "禁止不安全复用；等待重试或定义的恢复过程。",
+              "state": {
+                "ue": "TB retained",
+                "ran": "Quarantined",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ran",
+              "to": "ue",
+              "signal": "Repeat abort",
+              "layer": "PHY/MAC",
+              "detail": "带明确上下文身份的候选恢复。",
+              "state": {
+                "ue": "Abort received",
+                "ran": "Abort pending",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ue",
+              "to": "ran",
+              "signal": "Confirmation",
+              "layer": "MAC",
+              "detail": "双方确认释放后才允许重新使用身份。",
+              "state": {
+                "ue": "Released",
+                "ran": "Released",
+                "edge": "—"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sbfd",
+      "title": "SBFD / Protected DL",
+      "module": "duplex",
+      "research_ids": [
+        "A1",
+        "A2"
+      ],
+      "experiment_ids": [
+        "E01"
+      ],
+      "evidence_ids": [
+        "NR-005",
+        "TD-001",
+        "TD-002"
+      ],
+      "baseline": "gNB 在不同子带同时 UL 接收及 DL 发送；同一半双工 UE 不因此获得并发收发能力。",
+      "candidate": "研究 UL-heavy 资源布局及 DL 监测 gap，异频 anchor/UE-side duplex 另需 RF 能力。",
+      "paths": [
+        {
+          "id": "nr",
+          "title": "NR · 不同 UE 收发",
+          "outcome": "gNB 子带并行",
+          "steps": [
+            {
+              "from": "ran",
+              "to": "ue",
+              "signal": "UL grant",
+              "layer": "PHY",
+              "detail": "配置机器人上行。",
+              "state": {
+                "ue": "Granted",
+                "ran": "UL planned",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ue",
+              "to": "ran",
+              "signal": "Wide UL PUSCH",
+              "layer": "PHY",
+              "detail": "机器人正在发送；gNB 可向另一个具备适用配置的 UE 发 DL。",
+              "state": {
+                "ue": "Tx only",
+                "ran": "UL RX + other UE DL TX",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ran",
+              "to": "ran",
+              "signal": "UL end",
+              "layer": "Scheduler",
+              "detail": "同一机器人结束上行后才安排其 DL 接收机会。",
+              "state": {
+                "ue": "Rx eligible",
+                "ran": "DL eligible",
+                "edge": "—"
+              }
+            }
+          ]
+        },
+        {
+          "id": "candidate",
+          "title": "候选 · DL monitoring gap",
+          "outcome": "保护关键控制",
+          "steps": [
+            {
+              "from": "ran",
+              "to": "ue",
+              "signal": "UL schedule + monitoring gap",
+              "layer": "PHY/MAC",
+              "detail": "候选预配置监听间隙及切换时间。",
+              "state": {
+                "ue": "Granted",
+                "ran": "Gap reserved",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ue",
+              "to": "ran",
+              "signal": "UL segment 1",
+              "layer": "PHY",
+              "detail": "宽带上行第一段。",
+              "state": {
+                "ue": "Tx only",
+                "ran": "UL RX",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ue",
+              "to": "ue",
+              "signal": "Tx → Rx guard",
+              "layer": "RF",
+              "detail": "停止上行，满足收发切换保护时间。",
+              "state": {
+                "ue": "Switching",
+                "ran": "Gap active",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ran",
+              "to": "ue",
+              "signal": "PDCCH / critical DL",
+              "layer": "PHY",
+              "detail": "在监听机会发送控制或适当配置的数据。",
+              "state": {
+                "ue": "Rx only",
+                "ran": "DL TX",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ue",
+              "to": "ran",
+              "signal": "UL segment 2",
+              "layer": "PHY",
+              "detail": "在独立授权资源恢复 UL。",
+              "state": {
+                "ue": "Tx only",
+                "ran": "UL RX",
+                "edge": "—"
+              }
+            }
+          ]
+        },
+        {
+          "id": "exception",
+          "title": "异常 · 关键 DL 到达冲突",
+          "outcome": "等待有效接收机会",
+          "steps": [
+            {
+              "from": "ue",
+              "to": "ran",
+              "signal": "UL PUSCH",
+              "layer": "PHY",
+              "detail": "半双工机器人正在发送。",
+              "state": {
+                "ue": "Tx only",
+                "ran": "UL RX",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ran",
+              "to": "ran",
+              "signal": "Urgent DL ready",
+              "layer": "Scheduler",
+              "detail": "不能假设机器人可在 UL 同时接收 DCI。",
+              "state": {
+                "ue": "Tx only",
+                "ran": "DL queued",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ran",
+              "to": "ran",
+              "signal": "Check next gap / deadline",
+              "layer": "Scheduler",
+              "detail": "若下一可用接收机会太晚，报告不可行；不能保证网络急停。",
+              "state": {
+                "ue": "Tx only",
+                "ran": "Deadline risk",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ran",
+              "to": "ue",
+              "signal": "DL at next valid opportunity",
+              "layer": "PHY",
+              "detail": "仅在仍有效且有合法资源时发送；本例假定仍有效。",
+              "state": {
+                "ue": "Rx only",
+                "ran": "DL sent",
+                "edge": "—"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scmc",
+      "title": "SCMC / Carrier Context",
+      "module": "aggregation",
+      "research_ids": [
+        "A2",
+        "A5"
+      ],
+      "experiment_ids": [
+        "E02"
+      ],
+      "evidence_ids": [
+        "NR-006",
+        "NR-002",
+        "TD-001",
+        "TD-002",
+        "IP-004"
+      ],
+      "baseline": "NR CA：跨载波调度不等于同一 HARQ TB 可任意跨 serving cell 迁移。",
+      "candidate": "SCMC 的统一资源上下文属于研究候选；跨载波软合并必须验证编码和接收状态。",
+      "paths": [
+        {
+          "id": "nr",
+          "title": "NR · CA 调度",
+          "outcome": "使用目标 serving cell",
+          "steps": [
+            {
+              "from": "ran",
+              "to": "ue",
+              "signal": "Carrier configuration",
+              "layer": "RRC",
+              "detail": "配置 PCell 与 SCell 等资源。",
+              "state": {
+                "ue": "Configured",
+                "ran": "Cells configured",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ran",
+              "to": "ue",
+              "signal": "SCell activation / readiness",
+              "layer": "MAC/PHY",
+              "detail": "满足适用激活与准备条件。",
+              "state": {
+                "ue": "Carrier ready",
+                "ran": "Ready",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ran",
+              "to": "ue",
+              "signal": "Cross-carrier grant",
+              "layer": "PHY",
+              "detail": "控制载波调度目标小区资源。",
+              "state": {
+                "ue": "Granted on cell B",
+                "ran": "Cell B context",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ue",
+              "to": "ran",
+              "signal": "PUSCH on cell B",
+              "layer": "PHY",
+              "detail": "使用目标小区对应过程。",
+              "state": {
+                "ue": "Sent",
+                "ran": "Cell B received",
+                "edge": "—"
+              }
+            }
+          ]
+        },
+        {
+          "id": "candidate",
+          "title": "候选 · 跨载波重传",
+          "outcome": "保留同一 TB 身份",
+          "steps": [
+            {
+              "from": "ran",
+              "to": "ue",
+              "signal": "SCMC profile",
+              "layer": "RRC/MAC",
+              "detail": "候选统一上下文、载波能力与编码约束。",
+              "state": {
+                "ue": "Context ready",
+                "ran": "Context ready",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ue",
+              "to": "ran",
+              "signal": "TB · carrier A",
+              "layer": "PHY",
+              "detail": "首次发送失败。",
+              "state": {
+                "ue": "TB retained",
+                "ran": "Soft buffer A",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ran",
+              "to": "ue",
+              "signal": "Retransmission on B",
+              "layer": "PHY/MAC",
+              "detail": "候选 grant 指明原 TB、目标载波及兼容参数。",
+              "state": {
+                "ue": "Carrier B granted",
+                "ran": "Shared context",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ue",
+              "to": "ran",
+              "signal": "TB · carrier B",
+              "layer": "PHY",
+              "detail": "仅在 TBS/编码和软合并兼容的假设下合并。",
+              "state": {
+                "ue": "Sent",
+                "ran": "Decoded",
+                "edge": "—"
+              }
+            }
+          ]
+        },
+        {
+          "id": "exception",
+          "title": "异常 · 目标载波未准备",
+          "outcome": "保持原上下文，不盲迁移",
+          "steps": [
+            {
+              "from": "ue",
+              "to": "ran",
+              "signal": "TB · carrier A",
+              "layer": "PHY",
+              "detail": "首次传输失败。",
+              "state": {
+                "ue": "TB retained",
+                "ran": "Soft buffer A",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ran",
+              "to": "ran",
+              "signal": "Carrier B readiness check",
+              "layer": "Scheduler",
+              "detail": "目标载波未同步或功率/编码不兼容。",
+              "state": {
+                "ue": "TB retained",
+                "ran": "Migration blocked",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ran",
+              "to": "ue",
+              "signal": "Fallback grant on A",
+              "layer": "PHY",
+              "detail": "若原载波仍可用且期限允许，回到常规重传。",
+              "state": {
+                "ue": "Retry on A",
+                "ran": "Soft buffer A",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ue",
+              "to": "ran",
+              "signal": "Retransmission on A",
+              "layer": "PHY",
+              "detail": "本例假定重传成功；否则需继续既有失败处理。",
+              "state": {
+                "ue": "Sent",
+                "ran": "Decoded",
+                "edge": "—"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "response-window",
+      "title": "Conditional DL Response Window",
+      "module": "scheduling",
+      "research_ids": [
+        "C1",
+        "C4",
+        "C5"
+      ],
+      "experiment_ids": [
+        "E09",
+        "E12"
+      ],
+      "evidence_ids": [
+        "NR-004",
+        "TD-004",
+        "IP-001",
+        "IP-002"
+      ],
+      "baseline": "UL 与 DL 独立动态调度，结果进入 DL 队列后才安排传输。",
+      "candidate": "软响应窗口仅约定监听；实际 PDSCH 仍需要明确 grant。硬资源预留另作实验。",
+      "paths": [
+        {
+          "id": "nr",
+          "title": "NR · 独立调度",
+          "outcome": "结果生成后调度",
+          "steps": [
+            {
+              "from": "ran",
+              "to": "ue",
+              "signal": "UL grant",
+              "layer": "PHY",
+              "detail": "假设 UE 已有请求或资源需求可知。",
+              "state": {
+                "ue": "Granted",
+                "ran": "UL planned",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ue",
+              "to": "ran",
+              "signal": "UL observation",
+              "layer": "PHY",
+              "detail": "上传观测。",
+              "state": {
+                "ue": "Waiting",
+                "ran": "UL received",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ran",
+              "to": "edge",
+              "signal": "Inference request",
+              "layer": "System",
+              "detail": "示意逻辑路径，实际可能经核心网/UPF。",
+              "state": {
+                "ue": "Waiting",
+                "ran": "Forwarded",
+                "edge": "Computing"
+              }
+            },
+            {
+              "from": "edge",
+              "to": "ran",
+              "signal": "Result ready",
+              "layer": "System",
+              "detail": "结果进入网络侧 DL 队列。",
+              "state": {
+                "ue": "Monitoring",
+                "ran": "DL buffered",
+                "edge": "Complete"
+              }
+            },
+            {
+              "from": "ran",
+              "to": "ue",
+              "signal": "DL grant + PDSCH",
+              "layer": "PHY",
+              "detail": "常规独立调度。",
+              "state": {
+                "ue": "Action received",
+                "ran": "DL sent",
+                "edge": "Complete"
+              }
+            }
+          ]
+        },
+        {
+          "id": "candidate",
+          "title": "候选 · 条件响应",
+          "outcome": "软窗口内调度",
+          "steps": [
+            {
+              "from": "ran",
+              "to": "ue",
+              "signal": "UL grant + response window",
+              "layer": "PHY/MAC",
+              "detail": "候选联合配置监听时段，并非提前占用 PDSCH。",
+              "state": {
+                "ue": "Window configured",
+                "ran": "Soft window",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ue",
+              "to": "ran",
+              "signal": "UL observation",
+              "layer": "PHY",
+              "detail": "发送观测。",
+              "state": {
+                "ue": "Waiting",
+                "ran": "UL received",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ran",
+              "to": "edge",
+              "signal": "Inference request",
+              "layer": "System",
+              "detail": "经系统路径交付推理服务。",
+              "state": {
+                "ue": "Reduced monitoring",
+                "ran": "Waiting",
+                "edge": "Computing"
+              }
+            },
+            {
+              "from": "edge",
+              "to": "ran",
+              "signal": "Result ready",
+              "layer": "System",
+              "detail": "结果在预计窗口内生成。",
+              "state": {
+                "ue": "Window monitoring",
+                "ran": "DL buffered",
+                "edge": "Complete"
+              }
+            },
+            {
+              "from": "ran",
+              "to": "ue",
+              "signal": "Actual DL grant",
+              "layer": "PHY",
+              "detail": "明确 MCS、资源、HARQ 等参数。",
+              "state": {
+                "ue": "Granted",
+                "ran": "DL scheduled",
+                "edge": "Complete"
+              }
+            },
+            {
+              "from": "ran",
+              "to": "ue",
+              "signal": "PDSCH action chunk",
+              "layer": "PHY",
+              "detail": "传输动作；应用检查观测有效性。",
+              "state": {
+                "ue": "Action received",
+                "ran": "DL sent",
+                "edge": "Complete"
+              }
+            }
+          ]
+        },
+        {
+          "id": "exception",
+          "title": "异常 · 计算超过窗口",
+          "outcome": "恢复监听或结束失效事务",
+          "steps": [
+            {
+              "from": "ran",
+              "to": "ue",
+              "signal": "UL grant + soft window",
+              "layer": "PHY/MAC",
+              "detail": "配置候选监听窗口。",
+              "state": {
+                "ue": "Window configured",
+                "ran": "Soft window",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ue",
+              "to": "ran",
+              "signal": "UL observation",
+              "layer": "PHY",
+              "detail": "发送观测。",
+              "state": {
+                "ue": "Waiting",
+                "ran": "UL received",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ran",
+              "to": "edge",
+              "signal": "Inference request",
+              "layer": "System",
+              "detail": "计算排队超预期。",
+              "state": {
+                "ue": "Waiting",
+                "ran": "Waiting",
+                "edge": "Computing"
+              }
+            },
+            {
+              "from": "ue",
+              "to": "ue",
+              "signal": "Window timeout",
+              "layer": "MAC",
+              "detail": "恢复约定的 fallback monitoring；应用期限另行判断。",
+              "state": {
+                "ue": "Fallback monitoring",
+                "ran": "Window expired",
+                "edge": "Computing"
+              }
+            },
+            {
+              "from": "edge",
+              "to": "ran",
+              "signal": "Late result",
+              "layer": "System",
+              "detail": "本例应用截止时间已过。",
+              "state": {
+                "ue": "Fallback monitoring",
+                "ran": "Stale result",
+                "edge": "Complete"
+              }
+            },
+            {
+              "from": "ran",
+              "to": "ran",
+              "signal": "Discard stale response",
+              "layer": "System/MAC",
+              "detail": "按授权和有效期处理，不把迟到动作当作有效控制。",
+              "state": {
+                "ue": "Local fallback",
+                "ran": "Context released",
+                "edge": "Complete"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "power-saving",
+      "title": "DRX / Compute-aware WUS",
+      "module": "energy",
+      "research_ids": [
+        "C2",
+        "A5"
+      ],
+      "experiment_ids": [
+        "E10"
+      ],
+      "evidence_ids": [
+        "NR-004",
+        "TD-005",
+        "6G-001"
+      ],
+      "baseline": "优化 DRX 或现有监测配置是基线，不以持续监听作为唯一对照。",
+      "candidate": "计算完成触发 WUS 是研究假设，需处理其他业务、接收机启动和误检。",
+      "paths": [
+        {
+          "id": "nr",
+          "title": "NR · DRX 基线",
+          "outcome": "在有效监听时机交付",
+          "steps": [
+            {
+              "from": "ue",
+              "to": "ran",
+              "signal": "UL request data",
+              "layer": "PHY",
+              "detail": "上行完成。",
+              "state": {
+                "ue": "Active",
+                "ran": "UL received",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ran",
+              "to": "edge",
+              "signal": "Inference request",
+              "layer": "System",
+              "detail": "边缘计算。",
+              "state": {
+                "ue": "DRX configured",
+                "ran": "Waiting",
+                "edge": "Computing"
+              }
+            },
+            {
+              "from": "ue",
+              "to": "ue",
+              "signal": "DRX sleep / on-duration",
+              "layer": "MAC",
+              "detail": "按已配置计时器监测；其他条件省略。",
+              "state": {
+                "ue": "Periodic monitoring",
+                "ran": "Waiting",
+                "edge": "Computing"
+              }
+            },
+            {
+              "from": "edge",
+              "to": "ran",
+              "signal": "Result ready",
+              "layer": "System",
+              "detail": "下行排队至可用监听机会。",
+              "state": {
+                "ue": "Periodic monitoring",
+                "ran": "DL buffered",
+                "edge": "Complete"
+              }
+            },
+            {
+              "from": "ran",
+              "to": "ue",
+              "signal": "PDCCH + PDSCH",
+              "layer": "PHY",
+              "detail": "在合法时机交付。",
+              "state": {
+                "ue": "Action received",
+                "ran": "DL sent",
+                "edge": "Complete"
+              }
+            }
+          ]
+        },
+        {
+          "id": "candidate",
+          "title": "候选 · 完成触发唤醒",
+          "outcome": "接收机准备后交付",
+          "steps": [
+            {
+              "from": "ue",
+              "to": "ran",
+              "signal": "UL request data",
+              "layer": "PHY",
+              "detail": "上行发送完成。",
+              "state": {
+                "ue": "Active",
+                "ran": "UL received",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "ran",
+              "to": "edge",
+              "signal": "Inference request",
+              "layer": "System",
+              "detail": "计算进行。",
+              "state": {
+                "ue": "Active",
+                "ran": "Waiting",
+                "edge": "Computing"
+              }
+            },
+            {
+              "from": "ran",
+              "to": "ue",
+              "signal": "Monitoring profile",
+              "layer": "MAC/PHY",
+              "detail": "候选配置低功耗监听，其他业务必须仍可达。",
+              "state": {
+                "ue": "Low-power monitoring",
+                "ran": "Wake configured",
+                "edge": "Computing"
+              }
+            },
+            {
+              "from": "edge",
+              "to": "ran",
+              "signal": "Result ready",
+              "layer": "System",
+              "detail": "结果就绪。",
+              "state": {
+                "ue": "Low-power monitoring",
+                "ran": "DL buffered",
+                "edge": "Complete"
+              }
+            },
+            {
+              "from": "ran",
+              "to": "ue",
+              "signal": "Completion-triggered WUS",
+              "layer": "PHY",
+              "detail": "复用适用 WUS 设计的候选触发语义。",
+              "state": {
+                "ue": "Waking",
+                "ran": "Wake sent",
+                "edge": "Complete"
+              }
+            },
+            {
+              "from": "ue",
+              "to": "ue",
+              "signal": "Receiver startup",
+              "layer": "RF",
+              "detail": "主接收机在约定时序内准备。",
+              "state": {
+                "ue": "Rx ready",
+                "ran": "Await readiness",
+                "edge": "Complete"
+              }
+            },
+            {
+              "from": "ran",
+              "to": "ue",
+              "signal": "PDCCH + PDSCH",
+              "layer": "PHY",
+              "detail": "在预定可监测时机发送。",
+              "state": {
+                "ue": "Action received",
+                "ran": "DL sent",
+                "edge": "Complete"
+              }
+            }
+          ]
+        },
+        {
+          "id": "exception",
+          "title": "异常 · WUS 漏检",
+          "outcome": "预配置回退监听",
+          "steps": [
+            {
+              "from": "ran",
+              "to": "ue",
+              "signal": "Monitoring profile",
+              "layer": "MAC/PHY",
+              "detail": "双方约定最大等待及 fallback。",
+              "state": {
+                "ue": "Low-power monitoring",
+                "ran": "Wake configured",
+                "edge": "—"
+              }
+            },
+            {
+              "from": "edge",
+              "to": "ran",
+              "signal": "Result ready",
+              "layer": "System",
+              "detail": "结果就绪。",
+              "state": {
+                "ue": "Low-power monitoring",
+                "ran": "DL buffered",
+                "edge": "Complete"
+              }
+            },
+            {
+              "from": "ran",
+              "to": "ue",
+              "signal": "WUS · missed",
+              "layer": "PHY",
+              "detail": "示意漏检，不假设网络即时知道漏检。",
+              "state": {
+                "ue": "Low-power monitoring",
+                "ran": "Wake sent",
+                "edge": "Complete"
+              }
+            },
+            {
+              "from": "ue",
+              "to": "ue",
+              "signal": "Fallback monitoring time",
+              "layer": "MAC",
+              "detail": "独立计时器触发正常监测。",
+              "state": {
+                "ue": "Rx ready",
+                "ran": "Fallback opportunity",
+                "edge": "Complete"
+              }
+            },
+            {
+              "from": "ran",
+              "to": "ue",
+              "signal": "DL grant + data",
+              "layer": "PHY",
+              "detail": "网络在约定回退机会发送；仅在仍有效的条件下。",
+              "state": {
+                "ue": "Action received",
+                "ran": "DL sent",
+                "edge": "Complete"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
