@@ -23,7 +23,7 @@
  panel.append(el('h3','关联研究与实验'),chips(m.research_ids,'research'),chips(m.experiment_ids,'short'),link('实验评估体系 →','#evaluation'),el('h3','关联技术概念'),chips(m.concept_ids,'concept'));
  const evidenceGrid=el('div',undefined,'tech-compare');evidenceGrid.append(evidencePanel('NR evidence',m.nr_evidence),evidencePanel('6G evidence / leads',m.study_evidence));panel.append(evidenceGrid);
  }
- function onRoute(){if(!ready)return;if(location.hash==='#technology'||location.hash.startsWith('#technology/'))render();}
+ function onRoute(){if(!ready)return;if(location.hash==='#technology'||location.hash.startsWith('#technology/')){render();if(route()&&modules.some(m=>m.id===route()))requestAnimationFrame(()=>{if(route()&&!$('technology').hidden)$('tech-detail').scrollIntoView({block:'start'});});}}
  async function init(){try{const [data,ev,rs,cs]=await Promise.all([get('data/technology-matrix.json'),get('data/evidence.json'),get('data/research.json'),get('data/concepts.json')]);modules=data.modules;evidence=new Map(ev.map(x=>[x.id,x]));research=new Map(rs.map(x=>[x.id,x]));concepts=new Map(cs.concepts.map(x=>[x.id,x]));$('tech-query').addEventListener('input',render);for(const id of ['tech-track','tech-verification'])$(id).addEventListener('change',render);$('tech-reset').addEventListener('click',()=>{for(const id of ['tech-query','tech-track','tech-verification'])$(id).value='';render();});ready=true;onRoute();}catch(e){$('tech-count').textContent='技术矩阵加载失败，请刷新。';}}
  document.addEventListener('research:route',onRoute);init();
 })();
