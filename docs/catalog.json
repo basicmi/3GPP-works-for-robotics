@@ -84,6 +84,13 @@
     "path": "research/source-review.md"
   },
   {
+    "id": "track-b-public-review-01",
+    "title": "Track B · 公开标准资料核查 01",
+    "group": "标准化",
+    "summary": "Rel-19 DSR、RLC、CG、UCI、DCI 条款与 6G 公开讨论索引",
+    "path": "research/track-b-public-review-01.md"
+  },
+  {
     "id": "evaluation",
     "title": "评估体系与实验计划",
     "group": "实验室",
