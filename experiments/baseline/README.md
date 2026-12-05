@@ -15,3 +15,5 @@ Arrival phases are evenly distributed across the period, with independent bounde
 ## Public dashboard fixtures
 
 Three deterministic toy cases (light load, compute contention, UL contention) use fixed small workloads, not measured data or recommended network parameters. Regenerate with `python3 sim/export_baselines.py`; verify with `python3 sim/export_baselines.py --check`. Only the fixed repository fixture is exported; there is no arbitrary trace import/upload or external path option. The dashboard reads the generated JSON and performs display-only filtering. Values are rounded to six decimal places for stable serialization. The charts show finite-run behavior, not steady-state or statistically significant performance.
+
+V0.3.2 uses reusable generic service pools. The existing dashboard is strictly FCFS. The optional classical SJF example is a local idealized sanity check with known service demand, not a published comparative performance experiment; see the simulation guide for limitations.

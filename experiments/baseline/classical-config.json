@@ -1,0 +1,11 @@
+{
+  "rounds": 20,
+  "ul_mbps": 1000,
+  "dl_mbps": 100,
+  "ul_servers": 1,
+  "compute_servers": 4,
+  "dl_servers": 1,
+  "queue_policy": {
+    "compute": "sjf"
+  }
+}

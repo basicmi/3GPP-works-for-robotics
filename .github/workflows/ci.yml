@@ -21,6 +21,7 @@ jobs:
       - run: python3 sim/analytic.py data/scenarios/reference.json
       - run: python3 sim/transaction.py --profile R1-edge-vla > /tmp/queue-baseline.json
       - run: python3 sim/export_baselines.py --check
+      - run: python3 sim/transaction.py --profile R2-dense-edge --config experiments/baseline/classical-config.json > /tmp/classical-queue.json
       - run: node --check docs/assets/app.js
       - run: node --check docs/assets/explorer.js
       - run: node --check docs/assets/workbench.js

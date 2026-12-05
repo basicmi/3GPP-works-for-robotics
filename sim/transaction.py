@@ -1,12 +1,16 @@
-"""Generic three-stage FCFS queue model. No wireless protocol or proprietary policy."""
+"""Generic three-stage queue model. No wireless protocol or proprietary policy."""
 import argparse
-from collections import deque
 import heapq
 import itertools
 import json
 import math
 import random
 from pathlib import Path
+
+if __package__:
+    from .queueing import POLICIES, ServicePool
+else:
+    from queueing import POLICIES, ServicePool
 
 STAGES = ("ul", "compute", "dl")
 MAX_TRANSACTIONS = 100_000
@@ -21,7 +25,7 @@ def number(value, name, *, positive=False, integer=False):
     return value
 
 def simulate(profile, config, *, include_trace=False):
-    """Generate a fixed input workload and drain three independent FCFS service pools.
+    """Generate a fixed input workload and drain three independent service pools.
 
     Times are milliseconds, rates decimal Mbps, payload bytes. The stages are
     abstract servers, not an air-interface implementation. Deadlines are
@@ -54,14 +58,18 @@ def simulate(profile, config, *, include_trace=False):
         raise ValueError("constant compute must have equal bounds")
     rates = {s: number(config[s + "_mbps"], s + "_mbps", positive=True) for s in ("ul", "dl")}
     capacity = {s: number(config[s + "_servers"], s + "_servers", positive=True, integer=True) for s in STAGES}
+    overrides = config.get("queue_policy", {})
+    if not isinstance(overrides, dict) or set(overrides) - set(STAGES):
+        raise ValueError("queue_policy must map stage names to classical policies")
+    policies = {s: overrides.get(s, "fcfs") for s in STAGES}
+    if any(not isinstance(v, str) or v not in POLICIES for v in policies.values()):
+        raise ValueError("unknown queue policy")
+    pools = {s: ServicePool(capacity[s], policies[s]) for s in STAGES}
     # Separate RNG streams for arrivals and service demands; independent of queue scheduling.
     arrival_rng = random.Random(seed)
     service_rng = random.Random(seed + 1)
     events = []
     serial = itertools.count()
-    queues = {s: deque() for s in STAGES}
-    busy = dict.fromkeys(STAGES, 0)
-    occupied = dict.fromkeys(STAGES, 0.0)
     jobs = []
     def push(t, kind, stage, job):
         heapq.heappush(events, (t, next(serial), kind, stage, job))
@@ -75,22 +83,18 @@ def simulate(profile, config, *, include_trace=False):
             jobs.append(job)
             push(t, "enter", "ul", job)
     def start(stage, now):
-        while queues[stage] and busy[stage] < capacity[stage]:
-            entered, job = queues[stage].popleft()
-            duration = job["service_ms"][stage]
-            job["stages"][stage] = {"ready_ms": entered, "start_ms": now, "end_ms": now+duration}
-            busy[stage] += 1
-            occupied[stage] += duration
-            push(now+duration, "done", stage, job)
+        for entered, started, finished, job in pools[stage].dispatch(now):
+            job["stages"][stage] = {"ready_ms": entered, "start_ms": started, "end_ms": finished}
+            push(finished, "done", stage, job)
     completed = 0
     end = 0.0
     while events:
         now, _, kind, stage, job = heapq.heappop(events)
         if kind == "enter":
-            queues[stage].append((now, job))
+            pools[stage].enqueue(now, job["service_ms"][stage], job)
             start(stage, now)
         else:
-            busy[stage] -= 1
+            pools[stage].complete()
             i = STAGES.index(stage)
             if i < len(STAGES)-1:
                 push(now, "enter", STAGES[i+1], job)
@@ -101,7 +105,7 @@ def simulate(profile, config, *, include_trace=False):
                 completed += 1
                 end = max(end, now)
             start(stage, now)
-    assert completed == len(jobs) and not any(busy.values()) and not any(queues.values())
+    assert completed == len(jobs) and all(not p.busy and not p.pending for p in pools.values())
     latencies = sorted(j["latency_ms"] for j in jobs)
     def percentile(p):
         return latencies[max(0, math.ceil(p*len(latencies))-1)]
@@ -109,9 +113,9 @@ def simulate(profile, config, *, include_trace=False):
     stage_metrics = {}
     for s in STAGES:
         wait = sum(j["stages"][s]["start_ms"]-j["stages"][s]["ready_ms"] for j in jobs)
-        stage_metrics[s] = {"mean_queue_ms": wait/completed, "busy_server_ms": occupied[s],
-                            "utilization": occupied[s]/(capacity[s]*end) if end else 0.0}
-    result = {"schema_version": "0.3.0", "model": "three_stage_fcfs", "provenance": "synthetic",
+        stage_metrics[s] = {"mean_queue_ms": wait/completed, "busy_server_ms": pools[s].busy_server_ms,
+                            "utilization": pools[s].utilization(end)}
+    result = {"schema_version": "0.3.0", "model": "three_stage_fcfs" if all(p == "fcfs" for p in policies.values()) else "three_stage_classical_queue", "provenance": "synthetic",
               "profile_id": profile["id"], "seed": seed, "config": dict(config),
               "transactions": completed, "misses": misses, "miss_rate": misses/completed,
               "effective_budget_ms": budget, "makespan_ms": end,
@@ -121,6 +125,8 @@ def simulate(profile, config, *, include_trace=False):
               "limitations": ["Independent ideal service pools; no RF, slots, HARQ, interference or protocol compliance.",
                               "Synthetic workloads; all jobs drain; deadlines do not alter service.",
                               "Utilization over time zero to last completion, including idle and drain periods."]}
+    if "sjf" in policies.values():
+        result["limitations"].append("SJF assumes exact service demand is known at enqueue; idealized non-preemptive baseline.")
     if include_trace:
         result["trace"] = jobs
     return result
