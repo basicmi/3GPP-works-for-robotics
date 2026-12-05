@@ -6,6 +6,11 @@
 - [研究总览](docs/research/overview.md) · [NR/6G 基线](docs/research/baseline.md) · [A UL-centric](docs/research/track-a.md) · [B Deadline-aware](docs/research/track-b.md) · [C Inference-aware](docs/research/track-c.md)
 - [工作组](docs/research/groups.md) · [证据登记册](docs/research/evidence.md) · [专利](docs/research/patents.md) · [实验](docs/research/evaluation.md) · [Roadmap](docs/research/roadmap.md)
 
+## V0.2.3 Technology Explorer
+
+- Ten-module NR vs. 6G comparison, gaps, candidate mechanisms, falsification gates and evaluation KPIs in docs/data/technology-matrix.json.
+- Interactive matrix at #technology; direct module route #technology/harq. Source verification is inherited from evidence.json. This is an organization of existing research, not a fresh TDoc review.
+
 ## V0.2.2 Concept Atlas
 
 - Bilingual technical glossary in docs/data/concepts.json, linked to research and evidence IDs.

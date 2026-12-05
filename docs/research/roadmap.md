@@ -4,6 +4,9 @@
 |---|---|---|
 | V0.1 | 技术文档、研究门户、证据索引、解析工具与 CI | 导航、链接、数据与测试 |
 | V0.2 | TDoc evidence matrix 与 traffic schema | 证据索引、核验分级、研究关联及合成 traffic schema；原文核查持续推进 |
+| V0.2.1–0.2.3 | Workbench、概念图谱与技术演进矩阵 | 研究、概念、证据与模块关联 |
+| V0.2.4 | PHY/MAC Procedure Studio | 现有过程、候选过程、状态机及异常路径 |
+| V0.2.5 | TDoc / Patent Explorer | 专用检索与核验队列 |
 | V0.3 | 多 UE 离散事件事务仿真 | 固定 seed、baseline、E09/E10 |
 | V0.4 | Deadline HARQ/CG 与状态机 | E05/E06/E07、异常回归 |
 | V0.5 | UL-centric SCMC/SBFD | E01–E04、RF 假设 |
