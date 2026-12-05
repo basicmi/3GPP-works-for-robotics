@@ -20,6 +20,7 @@ jobs:
       - run: python3 -m unittest discover -s tests -v
       - run: python3 sim/analytic.py data/scenarios/reference.json
       - run: python3 sim/transaction.py --profile R1-edge-vla > /tmp/queue-baseline.json
+      - run: python3 sim/export_baselines.py --check
       - run: node --check docs/assets/app.js
       - run: node --check docs/assets/explorer.js
       - run: node --check docs/assets/workbench.js

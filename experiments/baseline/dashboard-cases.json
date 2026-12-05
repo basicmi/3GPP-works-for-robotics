@@ -1,0 +1,105 @@
+{
+  "schema_version": "1",
+  "description": "Neutral deterministic queue checks, not radio measurements or recommended parameters.",
+  "cases": [
+    {
+      "label": "Light load",
+      "profile": {
+        "id": "light-load",
+        "ue_count": 1,
+        "arrival": {
+          "kind": "periodic",
+          "period_ms": 40,
+          "jitter_ms": 0
+        },
+        "ul_bytes": 1000,
+        "dl_bytes": 1000,
+        "compute": {
+          "kind": "constant",
+          "min_ms": 8,
+          "mode_ms": 8,
+          "max_ms": 8
+        },
+        "deadline_ms": 30,
+        "action_step_ms": 10,
+        "actions_remaining": 3,
+        "guard_ms": 0,
+        "seed": 42
+      },
+      "config": {
+        "rounds": 4,
+        "ul_mbps": 8,
+        "dl_mbps": 8,
+        "ul_servers": 1,
+        "compute_servers": 1,
+        "dl_servers": 1
+      }
+    },
+    {
+      "label": "Compute contention",
+      "profile": {
+        "id": "compute-contention",
+        "ue_count": 4,
+        "arrival": {
+          "kind": "periodic",
+          "period_ms": 40,
+          "jitter_ms": 0
+        },
+        "ul_bytes": 1000,
+        "dl_bytes": 1000,
+        "compute": {
+          "kind": "constant",
+          "min_ms": 16,
+          "mode_ms": 16,
+          "max_ms": 16
+        },
+        "deadline_ms": 30,
+        "action_step_ms": 10,
+        "actions_remaining": 3,
+        "guard_ms": 0,
+        "seed": 42
+      },
+      "config": {
+        "rounds": 4,
+        "ul_mbps": 8,
+        "dl_mbps": 8,
+        "ul_servers": 1,
+        "compute_servers": 1,
+        "dl_servers": 1
+      }
+    },
+    {
+      "label": "UL contention",
+      "profile": {
+        "id": "ul-contention",
+        "ue_count": 4,
+        "arrival": {
+          "kind": "periodic",
+          "period_ms": 40,
+          "jitter_ms": 0
+        },
+        "ul_bytes": 12000,
+        "dl_bytes": 1000,
+        "compute": {
+          "kind": "constant",
+          "min_ms": 2,
+          "mode_ms": 2,
+          "max_ms": 2
+        },
+        "deadline_ms": 30,
+        "action_step_ms": 10,
+        "actions_remaining": 3,
+        "guard_ms": 0,
+        "seed": 42
+      },
+      "config": {
+        "rounds": 4,
+        "ul_mbps": 8,
+        "dl_mbps": 8,
+        "ul_servers": 1,
+        "compute_servers": 1,
+        "dl_servers": 1
+      }
+    }
+  ]
+}

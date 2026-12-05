@@ -1,0 +1,1135 @@
+{
+  "schema_version": "0.3.1",
+  "model": "three_stage_fcfs",
+  "provenance": "synthetic",
+  "cases": [
+    {
+      "id": "light-load",
+      "label": "Light load",
+      "profile": {
+        "id": "light-load",
+        "ue_count": 1,
+        "arrival": {
+          "kind": "periodic",
+          "period_ms": 40,
+          "jitter_ms": 0
+        },
+        "ul_bytes": 1000,
+        "dl_bytes": 1000,
+        "compute": {
+          "kind": "constant",
+          "min_ms": 8,
+          "mode_ms": 8,
+          "max_ms": 8
+        },
+        "deadline_ms": 30,
+        "action_step_ms": 10,
+        "actions_remaining": 3,
+        "guard_ms": 0,
+        "seed": 42
+      },
+      "config": {
+        "rounds": 4,
+        "ul_mbps": 8,
+        "dl_mbps": 8,
+        "ul_servers": 1,
+        "compute_servers": 1,
+        "dl_servers": 1
+      },
+      "summary": {
+        "transactions": 4,
+        "misses": 0,
+        "miss_rate": 0,
+        "effective_budget_ms": 30,
+        "makespan_ms": 130,
+        "latency_ms": {
+          "mean": 10,
+          "p50": 10,
+          "p95": 10,
+          "p99": 10,
+          "max": 10
+        },
+        "stages": {
+          "ul": {
+            "mean_queue_ms": 0,
+            "utilization": 0.030769
+          },
+          "compute": {
+            "mean_queue_ms": 0,
+            "utilization": 0.246154
+          },
+          "dl": {
+            "mean_queue_ms": 0,
+            "utilization": 0.030769
+          }
+        }
+      },
+      "trace": [
+        {
+          "id": 0,
+          "ue": 0,
+          "arrival_ms": 0,
+          "deadline_ms": 30,
+          "completion_ms": 10,
+          "latency_ms": 10,
+          "on_time": true,
+          "stages": {
+            "ul": {
+              "ready_ms": 0,
+              "start_ms": 0,
+              "end_ms": 1
+            },
+            "compute": {
+              "ready_ms": 1,
+              "start_ms": 1,
+              "end_ms": 9
+            },
+            "dl": {
+              "ready_ms": 9,
+              "start_ms": 9,
+              "end_ms": 10
+            }
+          }
+        },
+        {
+          "id": 1,
+          "ue": 0,
+          "arrival_ms": 40,
+          "deadline_ms": 70,
+          "completion_ms": 50,
+          "latency_ms": 10,
+          "on_time": true,
+          "stages": {
+            "ul": {
+              "ready_ms": 40,
+              "start_ms": 40,
+              "end_ms": 41
+            },
+            "compute": {
+              "ready_ms": 41,
+              "start_ms": 41,
+              "end_ms": 49
+            },
+            "dl": {
+              "ready_ms": 49,
+              "start_ms": 49,
+              "end_ms": 50
+            }
+          }
+        },
+        {
+          "id": 2,
+          "ue": 0,
+          "arrival_ms": 80,
+          "deadline_ms": 110,
+          "completion_ms": 90,
+          "latency_ms": 10,
+          "on_time": true,
+          "stages": {
+            "ul": {
+              "ready_ms": 80,
+              "start_ms": 80,
+              "end_ms": 81
+            },
+            "compute": {
+              "ready_ms": 81,
+              "start_ms": 81,
+              "end_ms": 89
+            },
+            "dl": {
+              "ready_ms": 89,
+              "start_ms": 89,
+              "end_ms": 90
+            }
+          }
+        },
+        {
+          "id": 3,
+          "ue": 0,
+          "arrival_ms": 120,
+          "deadline_ms": 150,
+          "completion_ms": 130,
+          "latency_ms": 10,
+          "on_time": true,
+          "stages": {
+            "ul": {
+              "ready_ms": 120,
+              "start_ms": 120,
+              "end_ms": 121
+            },
+            "compute": {
+              "ready_ms": 121,
+              "start_ms": 121,
+              "end_ms": 129
+            },
+            "dl": {
+              "ready_ms": 129,
+              "start_ms": 129,
+              "end_ms": 130
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "compute-contention",
+      "label": "Compute contention",
+      "profile": {
+        "id": "compute-contention",
+        "ue_count": 4,
+        "arrival": {
+          "kind": "periodic",
+          "period_ms": 40,
+          "jitter_ms": 0
+        },
+        "ul_bytes": 1000,
+        "dl_bytes": 1000,
+        "compute": {
+          "kind": "constant",
+          "min_ms": 16,
+          "mode_ms": 16,
+          "max_ms": 16
+        },
+        "deadline_ms": 30,
+        "action_step_ms": 10,
+        "actions_remaining": 3,
+        "guard_ms": 0,
+        "seed": 42
+      },
+      "config": {
+        "rounds": 4,
+        "ul_mbps": 8,
+        "dl_mbps": 8,
+        "ul_servers": 1,
+        "compute_servers": 1,
+        "dl_servers": 1
+      },
+      "summary": {
+        "transactions": 16,
+        "misses": 13,
+        "miss_rate": 0.8125,
+        "effective_budget_ms": 30,
+        "makespan_ms": 258,
+        "latency_ms": {
+          "mean": 63,
+          "p50": 60,
+          "p95": 108,
+          "p99": 108,
+          "max": 108
+        },
+        "stages": {
+          "ul": {
+            "mean_queue_ms": 0,
+            "utilization": 0.062016
+          },
+          "compute": {
+            "mean_queue_ms": 45,
+            "utilization": 0.992248
+          },
+          "dl": {
+            "mean_queue_ms": 0,
+            "utilization": 0.062016
+          }
+        }
+      },
+      "trace": [
+        {
+          "id": 0,
+          "ue": 0,
+          "arrival_ms": 0,
+          "deadline_ms": 30,
+          "completion_ms": 18,
+          "latency_ms": 18,
+          "on_time": true,
+          "stages": {
+            "ul": {
+              "ready_ms": 0,
+              "start_ms": 0,
+              "end_ms": 1
+            },
+            "compute": {
+              "ready_ms": 1,
+              "start_ms": 1,
+              "end_ms": 17
+            },
+            "dl": {
+              "ready_ms": 17,
+              "start_ms": 17,
+              "end_ms": 18
+            }
+          }
+        },
+        {
+          "id": 1,
+          "ue": 1,
+          "arrival_ms": 10,
+          "deadline_ms": 40,
+          "completion_ms": 34,
+          "latency_ms": 24,
+          "on_time": true,
+          "stages": {
+            "ul": {
+              "ready_ms": 10,
+              "start_ms": 10,
+              "end_ms": 11
+            },
+            "compute": {
+              "ready_ms": 11,
+              "start_ms": 17,
+              "end_ms": 33
+            },
+            "dl": {
+              "ready_ms": 33,
+              "start_ms": 33,
+              "end_ms": 34
+            }
+          }
+        },
+        {
+          "id": 2,
+          "ue": 2,
+          "arrival_ms": 20,
+          "deadline_ms": 50,
+          "completion_ms": 50,
+          "latency_ms": 30,
+          "on_time": true,
+          "stages": {
+            "ul": {
+              "ready_ms": 20,
+              "start_ms": 20,
+              "end_ms": 21
+            },
+            "compute": {
+              "ready_ms": 21,
+              "start_ms": 33,
+              "end_ms": 49
+            },
+            "dl": {
+              "ready_ms": 49,
+              "start_ms": 49,
+              "end_ms": 50
+            }
+          }
+        },
+        {
+          "id": 3,
+          "ue": 3,
+          "arrival_ms": 30,
+          "deadline_ms": 60,
+          "completion_ms": 66,
+          "latency_ms": 36,
+          "on_time": false,
+          "stages": {
+            "ul": {
+              "ready_ms": 30,
+              "start_ms": 30,
+              "end_ms": 31
+            },
+            "compute": {
+              "ready_ms": 31,
+              "start_ms": 49,
+              "end_ms": 65
+            },
+            "dl": {
+              "ready_ms": 65,
+              "start_ms": 65,
+              "end_ms": 66
+            }
+          }
+        },
+        {
+          "id": 4,
+          "ue": 0,
+          "arrival_ms": 40,
+          "deadline_ms": 70,
+          "completion_ms": 82,
+          "latency_ms": 42,
+          "on_time": false,
+          "stages": {
+            "ul": {
+              "ready_ms": 40,
+              "start_ms": 40,
+              "end_ms": 41
+            },
+            "compute": {
+              "ready_ms": 41,
+              "start_ms": 65,
+              "end_ms": 81
+            },
+            "dl": {
+              "ready_ms": 81,
+              "start_ms": 81,
+              "end_ms": 82
+            }
+          }
+        },
+        {
+          "id": 5,
+          "ue": 1,
+          "arrival_ms": 50,
+          "deadline_ms": 80,
+          "completion_ms": 98,
+          "latency_ms": 48,
+          "on_time": false,
+          "stages": {
+            "ul": {
+              "ready_ms": 50,
+              "start_ms": 50,
+              "end_ms": 51
+            },
+            "compute": {
+              "ready_ms": 51,
+              "start_ms": 81,
+              "end_ms": 97
+            },
+            "dl": {
+              "ready_ms": 97,
+              "start_ms": 97,
+              "end_ms": 98
+            }
+          }
+        },
+        {
+          "id": 6,
+          "ue": 2,
+          "arrival_ms": 60,
+          "deadline_ms": 90,
+          "completion_ms": 114,
+          "latency_ms": 54,
+          "on_time": false,
+          "stages": {
+            "ul": {
+              "ready_ms": 60,
+              "start_ms": 60,
+              "end_ms": 61
+            },
+            "compute": {
+              "ready_ms": 61,
+              "start_ms": 97,
+              "end_ms": 113
+            },
+            "dl": {
+              "ready_ms": 113,
+              "start_ms": 113,
+              "end_ms": 114
+            }
+          }
+        },
+        {
+          "id": 7,
+          "ue": 3,
+          "arrival_ms": 70,
+          "deadline_ms": 100,
+          "completion_ms": 130,
+          "latency_ms": 60,
+          "on_time": false,
+          "stages": {
+            "ul": {
+              "ready_ms": 70,
+              "start_ms": 70,
+              "end_ms": 71
+            },
+            "compute": {
+              "ready_ms": 71,
+              "start_ms": 113,
+              "end_ms": 129
+            },
+            "dl": {
+              "ready_ms": 129,
+              "start_ms": 129,
+              "end_ms": 130
+            }
+          }
+        },
+        {
+          "id": 8,
+          "ue": 0,
+          "arrival_ms": 80,
+          "deadline_ms": 110,
+          "completion_ms": 146,
+          "latency_ms": 66,
+          "on_time": false,
+          "stages": {
+            "ul": {
+              "ready_ms": 80,
+              "start_ms": 80,
+              "end_ms": 81
+            },
+            "compute": {
+              "ready_ms": 81,
+              "start_ms": 129,
+              "end_ms": 145
+            },
+            "dl": {
+              "ready_ms": 145,
+              "start_ms": 145,
+              "end_ms": 146
+            }
+          }
+        },
+        {
+          "id": 9,
+          "ue": 1,
+          "arrival_ms": 90,
+          "deadline_ms": 120,
+          "completion_ms": 162,
+          "latency_ms": 72,
+          "on_time": false,
+          "stages": {
+            "ul": {
+              "ready_ms": 90,
+              "start_ms": 90,
+              "end_ms": 91
+            },
+            "compute": {
+              "ready_ms": 91,
+              "start_ms": 145,
+              "end_ms": 161
+            },
+            "dl": {
+              "ready_ms": 161,
+              "start_ms": 161,
+              "end_ms": 162
+            }
+          }
+        },
+        {
+          "id": 10,
+          "ue": 2,
+          "arrival_ms": 100,
+          "deadline_ms": 130,
+          "completion_ms": 178,
+          "latency_ms": 78,
+          "on_time": false,
+          "stages": {
+            "ul": {
+              "ready_ms": 100,
+              "start_ms": 100,
+              "end_ms": 101
+            },
+            "compute": {
+              "ready_ms": 101,
+              "start_ms": 161,
+              "end_ms": 177
+            },
+            "dl": {
+              "ready_ms": 177,
+              "start_ms": 177,
+              "end_ms": 178
+            }
+          }
+        },
+        {
+          "id": 11,
+          "ue": 3,
+          "arrival_ms": 110,
+          "deadline_ms": 140,
+          "completion_ms": 194,
+          "latency_ms": 84,
+          "on_time": false,
+          "stages": {
+            "ul": {
+              "ready_ms": 110,
+              "start_ms": 110,
+              "end_ms": 111
+            },
+            "compute": {
+              "ready_ms": 111,
+              "start_ms": 177,
+              "end_ms": 193
+            },
+            "dl": {
+              "ready_ms": 193,
+              "start_ms": 193,
+              "end_ms": 194
+            }
+          }
+        },
+        {
+          "id": 12,
+          "ue": 0,
+          "arrival_ms": 120,
+          "deadline_ms": 150,
+          "completion_ms": 210,
+          "latency_ms": 90,
+          "on_time": false,
+          "stages": {
+            "ul": {
+              "ready_ms": 120,
+              "start_ms": 120,
+              "end_ms": 121
+            },
+            "compute": {
+              "ready_ms": 121,
+              "start_ms": 193,
+              "end_ms": 209
+            },
+            "dl": {
+              "ready_ms": 209,
+              "start_ms": 209,
+              "end_ms": 210
+            }
+          }
+        },
+        {
+          "id": 13,
+          "ue": 1,
+          "arrival_ms": 130,
+          "deadline_ms": 160,
+          "completion_ms": 226,
+          "latency_ms": 96,
+          "on_time": false,
+          "stages": {
+            "ul": {
+              "ready_ms": 130,
+              "start_ms": 130,
+              "end_ms": 131
+            },
+            "compute": {
+              "ready_ms": 131,
+              "start_ms": 209,
+              "end_ms": 225
+            },
+            "dl": {
+              "ready_ms": 225,
+              "start_ms": 225,
+              "end_ms": 226
+            }
+          }
+        },
+        {
+          "id": 14,
+          "ue": 2,
+          "arrival_ms": 140,
+          "deadline_ms": 170,
+          "completion_ms": 242,
+          "latency_ms": 102,
+          "on_time": false,
+          "stages": {
+            "ul": {
+              "ready_ms": 140,
+              "start_ms": 140,
+              "end_ms": 141
+            },
+            "compute": {
+              "ready_ms": 141,
+              "start_ms": 225,
+              "end_ms": 241
+            },
+            "dl": {
+              "ready_ms": 241,
+              "start_ms": 241,
+              "end_ms": 242
+            }
+          }
+        },
+        {
+          "id": 15,
+          "ue": 3,
+          "arrival_ms": 150,
+          "deadline_ms": 180,
+          "completion_ms": 258,
+          "latency_ms": 108,
+          "on_time": false,
+          "stages": {
+            "ul": {
+              "ready_ms": 150,
+              "start_ms": 150,
+              "end_ms": 151
+            },
+            "compute": {
+              "ready_ms": 151,
+              "start_ms": 241,
+              "end_ms": 257
+            },
+            "dl": {
+              "ready_ms": 257,
+              "start_ms": 257,
+              "end_ms": 258
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ul-contention",
+      "label": "UL contention",
+      "profile": {
+        "id": "ul-contention",
+        "ue_count": 4,
+        "arrival": {
+          "kind": "periodic",
+          "period_ms": 40,
+          "jitter_ms": 0
+        },
+        "ul_bytes": 12000,
+        "dl_bytes": 1000,
+        "compute": {
+          "kind": "constant",
+          "min_ms": 2,
+          "mode_ms": 2,
+          "max_ms": 2
+        },
+        "deadline_ms": 30,
+        "action_step_ms": 10,
+        "actions_remaining": 3,
+        "guard_ms": 0,
+        "seed": 42
+      },
+      "config": {
+        "rounds": 4,
+        "ul_mbps": 8,
+        "dl_mbps": 8,
+        "ul_servers": 1,
+        "compute_servers": 1,
+        "dl_servers": 1
+      },
+      "summary": {
+        "transactions": 16,
+        "misses": 8,
+        "miss_rate": 0.5,
+        "effective_budget_ms": 30,
+        "makespan_ms": 195,
+        "latency_ms": {
+          "mean": 30,
+          "p50": 29,
+          "p95": 45,
+          "p99": 45,
+          "max": 45
+        },
+        "stages": {
+          "ul": {
+            "mean_queue_ms": 15,
+            "utilization": 0.984615
+          },
+          "compute": {
+            "mean_queue_ms": 0,
+            "utilization": 0.164103
+          },
+          "dl": {
+            "mean_queue_ms": 0,
+            "utilization": 0.082051
+          }
+        }
+      },
+      "trace": [
+        {
+          "id": 0,
+          "ue": 0,
+          "arrival_ms": 0,
+          "deadline_ms": 30,
+          "completion_ms": 15,
+          "latency_ms": 15,
+          "on_time": true,
+          "stages": {
+            "ul": {
+              "ready_ms": 0,
+              "start_ms": 0,
+              "end_ms": 12
+            },
+            "compute": {
+              "ready_ms": 12,
+              "start_ms": 12,
+              "end_ms": 14
+            },
+            "dl": {
+              "ready_ms": 14,
+              "start_ms": 14,
+              "end_ms": 15
+            }
+          }
+        },
+        {
+          "id": 1,
+          "ue": 1,
+          "arrival_ms": 10,
+          "deadline_ms": 40,
+          "completion_ms": 27,
+          "latency_ms": 17,
+          "on_time": true,
+          "stages": {
+            "ul": {
+              "ready_ms": 10,
+              "start_ms": 12,
+              "end_ms": 24
+            },
+            "compute": {
+              "ready_ms": 24,
+              "start_ms": 24,
+              "end_ms": 26
+            },
+            "dl": {
+              "ready_ms": 26,
+              "start_ms": 26,
+              "end_ms": 27
+            }
+          }
+        },
+        {
+          "id": 2,
+          "ue": 2,
+          "arrival_ms": 20,
+          "deadline_ms": 50,
+          "completion_ms": 39,
+          "latency_ms": 19,
+          "on_time": true,
+          "stages": {
+            "ul": {
+              "ready_ms": 20,
+              "start_ms": 24,
+              "end_ms": 36
+            },
+            "compute": {
+              "ready_ms": 36,
+              "start_ms": 36,
+              "end_ms": 38
+            },
+            "dl": {
+              "ready_ms": 38,
+              "start_ms": 38,
+              "end_ms": 39
+            }
+          }
+        },
+        {
+          "id": 3,
+          "ue": 3,
+          "arrival_ms": 30,
+          "deadline_ms": 60,
+          "completion_ms": 51,
+          "latency_ms": 21,
+          "on_time": true,
+          "stages": {
+            "ul": {
+              "ready_ms": 30,
+              "start_ms": 36,
+              "end_ms": 48
+            },
+            "compute": {
+              "ready_ms": 48,
+              "start_ms": 48,
+              "end_ms": 50
+            },
+            "dl": {
+              "ready_ms": 50,
+              "start_ms": 50,
+              "end_ms": 51
+            }
+          }
+        },
+        {
+          "id": 4,
+          "ue": 0,
+          "arrival_ms": 40,
+          "deadline_ms": 70,
+          "completion_ms": 63,
+          "latency_ms": 23,
+          "on_time": true,
+          "stages": {
+            "ul": {
+              "ready_ms": 40,
+              "start_ms": 48,
+              "end_ms": 60
+            },
+            "compute": {
+              "ready_ms": 60,
+              "start_ms": 60,
+              "end_ms": 62
+            },
+            "dl": {
+              "ready_ms": 62,
+              "start_ms": 62,
+              "end_ms": 63
+            }
+          }
+        },
+        {
+          "id": 5,
+          "ue": 1,
+          "arrival_ms": 50,
+          "deadline_ms": 80,
+          "completion_ms": 75,
+          "latency_ms": 25,
+          "on_time": true,
+          "stages": {
+            "ul": {
+              "ready_ms": 50,
+              "start_ms": 60,
+              "end_ms": 72
+            },
+            "compute": {
+              "ready_ms": 72,
+              "start_ms": 72,
+              "end_ms": 74
+            },
+            "dl": {
+              "ready_ms": 74,
+              "start_ms": 74,
+              "end_ms": 75
+            }
+          }
+        },
+        {
+          "id": 6,
+          "ue": 2,
+          "arrival_ms": 60,
+          "deadline_ms": 90,
+          "completion_ms": 87,
+          "latency_ms": 27,
+          "on_time": true,
+          "stages": {
+            "ul": {
+              "ready_ms": 60,
+              "start_ms": 72,
+              "end_ms": 84
+            },
+            "compute": {
+              "ready_ms": 84,
+              "start_ms": 84,
+              "end_ms": 86
+            },
+            "dl": {
+              "ready_ms": 86,
+              "start_ms": 86,
+              "end_ms": 87
+            }
+          }
+        },
+        {
+          "id": 7,
+          "ue": 3,
+          "arrival_ms": 70,
+          "deadline_ms": 100,
+          "completion_ms": 99,
+          "latency_ms": 29,
+          "on_time": true,
+          "stages": {
+            "ul": {
+              "ready_ms": 70,
+              "start_ms": 84,
+              "end_ms": 96
+            },
+            "compute": {
+              "ready_ms": 96,
+              "start_ms": 96,
+              "end_ms": 98
+            },
+            "dl": {
+              "ready_ms": 98,
+              "start_ms": 98,
+              "end_ms": 99
+            }
+          }
+        },
+        {
+          "id": 8,
+          "ue": 0,
+          "arrival_ms": 80,
+          "deadline_ms": 110,
+          "completion_ms": 111,
+          "latency_ms": 31,
+          "on_time": false,
+          "stages": {
+            "ul": {
+              "ready_ms": 80,
+              "start_ms": 96,
+              "end_ms": 108
+            },
+            "compute": {
+              "ready_ms": 108,
+              "start_ms": 108,
+              "end_ms": 110
+            },
+            "dl": {
+              "ready_ms": 110,
+              "start_ms": 110,
+              "end_ms": 111
+            }
+          }
+        },
+        {
+          "id": 9,
+          "ue": 1,
+          "arrival_ms": 90,
+          "deadline_ms": 120,
+          "completion_ms": 123,
+          "latency_ms": 33,
+          "on_time": false,
+          "stages": {
+            "ul": {
+              "ready_ms": 90,
+              "start_ms": 108,
+              "end_ms": 120
+            },
+            "compute": {
+              "ready_ms": 120,
+              "start_ms": 120,
+              "end_ms": 122
+            },
+            "dl": {
+              "ready_ms": 122,
+              "start_ms": 122,
+              "end_ms": 123
+            }
+          }
+        },
+        {
+          "id": 10,
+          "ue": 2,
+          "arrival_ms": 100,
+          "deadline_ms": 130,
+          "completion_ms": 135,
+          "latency_ms": 35,
+          "on_time": false,
+          "stages": {
+            "ul": {
+              "ready_ms": 100,
+              "start_ms": 120,
+              "end_ms": 132
+            },
+            "compute": {
+              "ready_ms": 132,
+              "start_ms": 132,
+              "end_ms": 134
+            },
+            "dl": {
+              "ready_ms": 134,
+              "start_ms": 134,
+              "end_ms": 135
+            }
+          }
+        },
+        {
+          "id": 11,
+          "ue": 3,
+          "arrival_ms": 110,
+          "deadline_ms": 140,
+          "completion_ms": 147,
+          "latency_ms": 37,
+          "on_time": false,
+          "stages": {
+            "ul": {
+              "ready_ms": 110,
+              "start_ms": 132,
+              "end_ms": 144
+            },
+            "compute": {
+              "ready_ms": 144,
+              "start_ms": 144,
+              "end_ms": 146
+            },
+            "dl": {
+              "ready_ms": 146,
+              "start_ms": 146,
+              "end_ms": 147
+            }
+          }
+        },
+        {
+          "id": 12,
+          "ue": 0,
+          "arrival_ms": 120,
+          "deadline_ms": 150,
+          "completion_ms": 159,
+          "latency_ms": 39,
+          "on_time": false,
+          "stages": {
+            "ul": {
+              "ready_ms": 120,
+              "start_ms": 144,
+              "end_ms": 156
+            },
+            "compute": {
+              "ready_ms": 156,
+              "start_ms": 156,
+              "end_ms": 158
+            },
+            "dl": {
+              "ready_ms": 158,
+              "start_ms": 158,
+              "end_ms": 159
+            }
+          }
+        },
+        {
+          "id": 13,
+          "ue": 1,
+          "arrival_ms": 130,
+          "deadline_ms": 160,
+          "completion_ms": 171,
+          "latency_ms": 41,
+          "on_time": false,
+          "stages": {
+            "ul": {
+              "ready_ms": 130,
+              "start_ms": 156,
+              "end_ms": 168
+            },
+            "compute": {
+              "ready_ms": 168,
+              "start_ms": 168,
+              "end_ms": 170
+            },
+            "dl": {
+              "ready_ms": 170,
+              "start_ms": 170,
+              "end_ms": 171
+            }
+          }
+        },
+        {
+          "id": 14,
+          "ue": 2,
+          "arrival_ms": 140,
+          "deadline_ms": 170,
+          "completion_ms": 183,
+          "latency_ms": 43,
+          "on_time": false,
+          "stages": {
+            "ul": {
+              "ready_ms": 140,
+              "start_ms": 168,
+              "end_ms": 180
+            },
+            "compute": {
+              "ready_ms": 180,
+              "start_ms": 180,
+              "end_ms": 182
+            },
+            "dl": {
+              "ready_ms": 182,
+              "start_ms": 182,
+              "end_ms": 183
+            }
+          }
+        },
+        {
+          "id": 15,
+          "ue": 3,
+          "arrival_ms": 150,
+          "deadline_ms": 180,
+          "completion_ms": 195,
+          "latency_ms": 45,
+          "on_time": false,
+          "stages": {
+            "ul": {
+              "ready_ms": 150,
+              "start_ms": 180,
+              "end_ms": 192
+            },
+            "compute": {
+              "ready_ms": 192,
+              "start_ms": 192,
+              "end_ms": 194
+            },
+            "dl": {
+              "ready_ms": 194,
+              "start_ms": 194,
+              "end_ms": 195
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
