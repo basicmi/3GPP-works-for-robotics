@@ -17,3 +17,7 @@ Arrival phases are evenly distributed across the period, with independent bounde
 Three deterministic toy cases (light load, compute contention, UL contention) use fixed small workloads, not measured data or recommended network parameters. Regenerate with `python3 sim/export_baselines.py`; verify with `python3 sim/export_baselines.py --check`. Only the fixed repository fixture is exported; there is no arbitrary trace import/upload or external path option. The dashboard reads the generated JSON and performs display-only filtering. Values are rounded to six decimal places for stable serialization. The charts show finite-run behavior, not steady-state or statistically significant performance.
 
 V0.3.2 uses reusable generic service pools. The existing dashboard is strictly FCFS. The optional classical SJF example is a local idealized sanity check with known service demand, not a published comparative performance experiment; see the simulation guide for limitations.
+
+## Generic receiver fixture
+
+The separate receiver-toy.json is a small deterministic teaching case for periodic availability and state-energy arithmetic. Run `python3 sim/monitoring.py --case periodic` or `--case continuous`. Outputs are generated locally; no comparative output or additional result dataset is committed. The fixture is independent of the transaction workload and does not model 3GPP procedures or device power measurements.

@@ -1,0 +1,39 @@
+{
+  "description": "Generic integer-time teaching example. Arbitrary power inputs, not wireless measurements.",
+  "horizon_ms": 25,
+  "requests_ms": [
+    0,
+    1,
+    2,
+    5,
+    6,
+    9,
+    10,
+    12,
+    16,
+    19,
+    24
+  ],
+  "receivers": {
+    "continuous": {
+      "mode": "continuous",
+      "period_ms": 0,
+      "active_ms": 0,
+      "startup_ms": 0,
+      "active_mw": 100,
+      "sleep_mw": 10,
+      "startup_mw": 150,
+      "transition_mj": 0
+    },
+    "periodic": {
+      "mode": "periodic",
+      "period_ms": 10,
+      "active_ms": 4,
+      "startup_ms": 2,
+      "active_mw": 100,
+      "sleep_mw": 10,
+      "startup_mw": 150,
+      "transition_mj": 0.05
+    }
+  }
+}
