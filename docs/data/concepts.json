@@ -1,0 +1,959 @@
+{
+  "schema_version": "0.2.2",
+  "note": "Educational summaries; NR labels do not imply clause verification. Study entries are candidates, hypothesis entries are project ideas. Evidence records retain independent verification status.",
+  "concepts": [
+    {
+      "id": "vla",
+      "term": "VLA",
+      "full": "Vision-Language-Action",
+      "category": "AI",
+      "status": "general",
+      "definition": "视觉、语言与机器人状态到动作的模型。",
+      "relevance": "本地或边缘推理决定是否需要无线闭环。",
+      "related": [
+        "action-chunk",
+        "split-inference",
+        "transaction"
+      ],
+      "research_ids": [
+        "C1",
+        "C3"
+      ],
+      "evidence_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "action-chunk",
+      "term": "Action Chunk",
+      "full": "动作序列",
+      "category": "AI",
+      "status": "general",
+      "definition": "一次推理产生的多个未来动作时间步。",
+      "relevance": "缓冲动作提供等待裕量；环境变化可能提前使动作失效。",
+      "related": [
+        "vla",
+        "deadline",
+        "transaction"
+      ],
+      "research_ids": [
+        "B2",
+        "C1",
+        "C2"
+      ],
+      "evidence_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "split-inference",
+      "term": "Split Inference",
+      "full": "端边分割推理",
+      "category": "AI",
+      "status": "general",
+      "definition": "模型计算阶段分布于终端与服务器。",
+      "relevance": "本地编码完成时间可以作为预测上行资源准备的输入。",
+      "related": [
+        "vla",
+        "predictive-sr"
+      ],
+      "research_ids": [
+        "C3"
+      ],
+      "evidence_ids": [],
+      "aliases": []
+    },
+    {
+      "id": "transaction",
+      "term": "AI Transaction",
+      "full": "闭环 AI 事务",
+      "category": "AI",
+      "status": "hypothesis",
+      "definition": "本项目抽象：关联上行请求、计算与下行响应。",
+      "relevance": "不是正式 NR HARQ 进程或已批准的 6G 服务类型。",
+      "related": [
+        "deadline",
+        "response-window",
+        "harq"
+      ],
+      "research_ids": [
+        "C1",
+        "C4",
+        "C5"
+      ],
+      "evidence_ids": [
+        "6G-001",
+        "6G-002"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "deadline",
+      "term": "Deadline",
+      "full": "业务截止时间",
+      "category": "AI",
+      "status": "general",
+      "definition": "业务必须完成以满足时效性的时间边界。",
+      "relevance": "需要明确起点、时钟和有效期；不同于 PDB 或 discard timer。",
+      "related": [
+        "action-chunk",
+        "dsr",
+        "harq"
+      ],
+      "research_ids": [
+        "B1",
+        "B2",
+        "C1"
+      ],
+      "evidence_ids": [
+        "NR-001"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "sbfd",
+      "term": "SBFD",
+      "full": "Subband Full Duplex",
+      "category": "Spectrum",
+      "status": "nr",
+      "definition": "基站在不同频率子带同时接收 UL 和发送 DL。",
+      "relevance": "不意味着同一半双工 UE 可同时收发。研究宽 UL、控制监听和 CLI。",
+      "related": [
+        "cli",
+        "tdd",
+        "scmc",
+        "pdcch"
+      ],
+      "research_ids": [
+        "A1"
+      ],
+      "evidence_ids": [
+        "NR-005",
+        "TD-001",
+        "TD-002"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "tdd",
+      "term": "TDD",
+      "full": "Time Division Duplex",
+      "category": "Spectrum",
+      "status": "nr",
+      "definition": "通过时间资源区分上行和下行。",
+      "relevance": "比较 UL 资源占比、关键 DL 等待与跨链路干扰。",
+      "related": [
+        "sbfd",
+        "cli"
+      ],
+      "research_ids": [
+        "A1"
+      ],
+      "evidence_ids": [
+        "NR-005"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "cli",
+      "term": "CLI",
+      "full": "Cross-Link Interference",
+      "category": "Spectrum",
+      "status": "general",
+      "definition": "不同链路方向共享时频资源时产生的干扰。",
+      "relevance": "动态 TDD 与 SBFD 需考虑基站之间、终端之间的干扰。",
+      "related": [
+        "sbfd",
+        "tdd"
+      ],
+      "research_ids": [
+        "A1"
+      ],
+      "evidence_ids": [
+        "NR-005"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "ca",
+      "term": "CA",
+      "full": "Carrier Aggregation",
+      "category": "Spectrum",
+      "status": "nr",
+      "definition": "通过聚合分量载波扩大可用资源。",
+      "relevance": "NR serving cell 与 HARQ 实体有关，不应直接等同于 SCMC。",
+      "related": [
+        "scmc",
+        "sul",
+        "harq"
+      ],
+      "research_ids": [
+        "A2",
+        "A5"
+      ],
+      "evidence_ids": [
+        "NR-006"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "sul",
+      "term": "SUL",
+      "full": "Supplementary Uplink",
+      "category": "Spectrum",
+      "status": "nr",
+      "definition": "提供补充上行载波以改善覆盖等能力。",
+      "relevance": "作为控制锚点与宽带上行载波的对照机制。",
+      "related": [
+        "ca",
+        "scmc",
+        "phr"
+      ],
+      "research_ids": [
+        "A2",
+        "A4"
+      ],
+      "evidence_ids": [
+        "NR-006"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "scmc",
+      "term": "SCMC",
+      "full": "Single Cell Multiple Carriers",
+      "category": "Spectrum",
+      "status": "study",
+      "definition": "在单小区框架下组织多个物理载波的候选研究概念。",
+      "relevance": "跨载波映射和共享 HARQ 须分别核验，并非已冻结机制。",
+      "related": [
+        "ca",
+        "sul",
+        "harq",
+        "dci"
+      ],
+      "research_ids": [
+        "A2",
+        "A5"
+      ],
+      "evidence_ids": [
+        "6G-001",
+        "TD-001",
+        "TD-002"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "pdcch",
+      "term": "PDCCH",
+      "full": "Physical Downlink Control Channel",
+      "category": "Control",
+      "status": "nr",
+      "definition": "传输 DCI 等下行物理控制信息。",
+      "relevance": "控制覆盖、阻塞和监测成本影响闭环时延。",
+      "related": [
+        "dci",
+        "coreset",
+        "drx",
+        "wus"
+      ],
+      "research_ids": [
+        "A1",
+        "B5",
+        "C2"
+      ],
+      "evidence_ids": [
+        "NR-005"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "dci",
+      "term": "DCI",
+      "full": "Downlink Control Information",
+      "category": "Control",
+      "status": "nr",
+      "definition": "下行调度及相关物理层控制信息。",
+      "relevance": "6G modular、two-stage 和联合上下行设计需核验具体状态。",
+      "related": [
+        "pdcch",
+        "coreset",
+        "two-stage-dci",
+        "response-window"
+      ],
+      "research_ids": [
+        "B5",
+        "C1"
+      ],
+      "evidence_ids": [
+        "NR-005",
+        "TD-003",
+        "TD-004",
+        "TD-005"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "coreset",
+      "term": "CORESET",
+      "full": "Control Resource Set",
+      "category": "Control",
+      "status": "nr",
+      "definition": "定义 PDCCH 可用时频资源及相关配置。",
+      "relevance": "保护控制资源需要评估覆盖、阻塞和监听机会。",
+      "related": [
+        "pdcch",
+        "dci",
+        "search-space"
+      ],
+      "research_ids": [
+        "A1",
+        "B5"
+      ],
+      "evidence_ids": [
+        "NR-005"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "search-space",
+      "term": "Search Space",
+      "full": "PDCCH search space",
+      "category": "Control",
+      "status": "nr",
+      "definition": "定义 UE 监测 PDCCH 候选及时机等配置。",
+      "relevance": "降低推理等待阶段的监听密度时仍需处理其他业务。",
+      "related": [
+        "coreset",
+        "pdcch",
+        "drx"
+      ],
+      "research_ids": [
+        "B5",
+        "C2"
+      ],
+      "evidence_ids": [
+        "NR-004",
+        "NR-005"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "two-stage-dci",
+      "term": "Two-stage DCI",
+      "full": "两阶段 DCI",
+      "category": "Control",
+      "status": "study",
+      "definition": "将控制信息划分为两个阶段的候选设计方向。",
+      "relevance": "需比较处理时延、盲检、可靠性及第二阶段失败行为。",
+      "related": [
+        "dci",
+        "pdcch",
+        "response-window"
+      ],
+      "research_ids": [
+        "B5",
+        "C1"
+      ],
+      "evidence_ids": [
+        "TD-005",
+        "6G-001"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "pucch",
+      "term": "PUCCH",
+      "full": "Physical Uplink Control Channel",
+      "category": "Control",
+      "status": "nr",
+      "definition": "传输 HARQ-ACK、SR、CSI 等上行控制信息。",
+      "relevance": "紧迫度表达应优先考虑复用现有或候选 UCI。",
+      "related": [
+        "uci",
+        "sr",
+        "harq"
+      ],
+      "research_ids": [
+        "B1"
+      ],
+      "evidence_ids": [
+        "NR-005"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "uci",
+      "term": "UCI",
+      "full": "Uplink Control Information",
+      "category": "Control",
+      "status": "nr",
+      "definition": "上行控制信息集合，可由 PUCCH 或适用的 PUSCH 承载。",
+      "relevance": "研究动态时限量化、覆盖与检测错误。",
+      "related": [
+        "pucch",
+        "pusch",
+        "sr"
+      ],
+      "research_ids": [
+        "B1"
+      ],
+      "evidence_ids": [
+        "TD-006",
+        "TD-008"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "sr",
+      "term": "SR",
+      "full": "Scheduling Request",
+      "category": "Control",
+      "status": "nr",
+      "definition": "UE 向网络请求上行传输资源。",
+      "relevance": "与 BSR、动态 grant 和 CG 配合；预测 SR 的具体状态待核验。",
+      "related": [
+        "bsr",
+        "dsr",
+        "predictive-sr",
+        "pucch"
+      ],
+      "research_ids": [
+        "B1",
+        "C3"
+      ],
+      "evidence_ids": [
+        "NR-003",
+        "TD-006",
+        "TD-007"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "bsr",
+      "term": "BSR",
+      "full": "Buffer Status Report",
+      "category": "MAC",
+      "status": "nr",
+      "definition": "报告逻辑信道组缓冲数据量。",
+      "relevance": "现有缓冲报告与预测未来数据不同。",
+      "related": [
+        "sr",
+        "dsr",
+        "predictive-sr",
+        "lcp"
+      ],
+      "research_ids": [
+        "B1",
+        "C3"
+      ],
+      "evidence_ids": [
+        "NR-003"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "dsr",
+      "term": "DSR",
+      "full": "Delay Status Report",
+      "category": "MAC",
+      "status": "nr",
+      "definition": "报告符合条件的缓冲数据剩余时间和缓冲量。",
+      "relevance": "TS 38.321 V18.8.0 §5.4.9 和 §6.1.3.72 为登记证据；不等于事务级 Deadline。",
+      "related": [
+        "bsr",
+        "deadline",
+        "lcp",
+        "pdu-set"
+      ],
+      "research_ids": [
+        "B1",
+        "B2",
+        "B4"
+      ],
+      "evidence_ids": [
+        "NR-001"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "predictive-sr",
+      "term": "Predictive SR",
+      "full": "预测型上行资源请求",
+      "category": "Control",
+      "status": "study",
+      "definition": "根据预计数据到达提前准备上行资源的候选方向。",
+      "relevance": "已有 TDoc 与专利线索，重点研究计算完成不确定性及释放。",
+      "related": [
+        "sr",
+        "bsr",
+        "split-inference",
+        "cg"
+      ],
+      "research_ids": [
+        "C3",
+        "A3"
+      ],
+      "evidence_ids": [
+        "TD-007",
+        "IP-005",
+        "IP-006"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "harq",
+      "term": "HARQ",
+      "full": "Hybrid Automatic Repeat Request",
+      "category": "MAC",
+      "status": "nr",
+      "definition": "结合错误检测、重传与接收软信息提高可靠性的机制。",
+      "relevance": "停止调度重传不等于双方同步释放 HARQ 进程。",
+      "related": [
+        "ndi",
+        "rv",
+        "tb",
+        "deadline"
+      ],
+      "research_ids": [
+        "B2",
+        "A2",
+        "C4"
+      ],
+      "evidence_ids": [
+        "NR-002",
+        "IP-003",
+        "IP-004"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "ndi",
+      "term": "NDI",
+      "full": "New Data Indicator",
+      "category": "MAC",
+      "status": "nr",
+      "definition": "用于区分相关 HARQ 进程中新数据和重传。",
+      "relevance": "取消、替换或迁移 TB 时须维持双方状态一致。",
+      "related": [
+        "harq",
+        "rv",
+        "tb"
+      ],
+      "research_ids": [
+        "B2",
+        "C4"
+      ],
+      "evidence_ids": [
+        "NR-002"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "rv",
+      "term": "RV",
+      "full": "Redundancy Version",
+      "category": "PHY",
+      "status": "nr",
+      "definition": "指示编码比特选择等重传相关配置的冗余版本。",
+      "relevance": "跨载波重传仍需兼容编码及软合并上下文。",
+      "related": [
+        "harq",
+        "ndi",
+        "tb"
+      ],
+      "research_ids": [
+        "A2",
+        "B2"
+      ],
+      "evidence_ids": [
+        "NR-002"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "tb",
+      "term": "TB",
+      "full": "Transport Block",
+      "category": "MAC",
+      "status": "nr",
+      "definition": "MAC 和 PHY 之间传输的数据块。",
+      "relevance": "混合截止时间不同的数据时，过期 TB 的处理可能影响其他业务。",
+      "related": [
+        "harq",
+        "ndi",
+        "lcp",
+        "pdu-set"
+      ],
+      "research_ids": [
+        "B2"
+      ],
+      "evidence_ids": [
+        "NR-002"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "lcp",
+      "term": "LCP",
+      "full": "Logical Channel Prioritization",
+      "category": "MAC",
+      "status": "nr",
+      "definition": "MAC 在上行资源可用时进行逻辑信道选择与数据分配。",
+      "relevance": "评估 deadline-homogeneous TB 时应以现有优先级和组包机制为基线。",
+      "related": [
+        "bsr",
+        "dsr",
+        "tb"
+      ],
+      "research_ids": [
+        "B2",
+        "B4"
+      ],
+      "evidence_ids": [
+        "NR-002"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "cg",
+      "term": "CG",
+      "full": "Configured Grant",
+      "category": "MAC",
+      "status": "nr",
+      "definition": "通过预配置资源支持 UE 在满足条件时发送上行数据。",
+      "relevance": "XR 多 occasion 为强基线；弹性窗口和资源释放需另行比较。",
+      "related": [
+        "sr",
+        "harq",
+        "pusch",
+        "predictive-sr"
+      ],
+      "research_ids": [
+        "B4",
+        "C3"
+      ],
+      "evidence_ids": [
+        "NR-004",
+        "TD-004"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "sps",
+      "term": "SPS",
+      "full": "Semi-Persistent Scheduling",
+      "category": "MAC",
+      "status": "nr",
+      "definition": "通过配置与激活支持周期性下行资源安排。",
+      "relevance": "与可变计算完成时间的响应窗口比较。",
+      "related": [
+        "cg",
+        "dci",
+        "response-window"
+      ],
+      "research_ids": [
+        "C1"
+      ],
+      "evidence_ids": [
+        "NR-004"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "pdu-set",
+      "term": "PDU Set",
+      "full": "协议数据单元集合",
+      "category": "MAC",
+      "status": "nr",
+      "definition": "对应应用层信息单元的相关 PDU 集合。",
+      "relevance": "XR 数据关联和有效期是参考，但不等于完整 AI 事务。",
+      "related": [
+        "deadline",
+        "dsr",
+        "tb"
+      ],
+      "research_ids": [
+        "B1",
+        "B2",
+        "C4"
+      ],
+      "evidence_ids": [
+        "NR-007",
+        "IP-008"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "pusch",
+      "term": "PUSCH",
+      "full": "Physical Uplink Shared Channel",
+      "category": "PHY",
+      "status": "nr",
+      "definition": "承载上行共享信道数据及适用的控制信息。",
+      "relevance": "感知 burst 的容量、MIMO、功率和参考信号成本是重点。",
+      "related": [
+        "dmrs",
+        "srs",
+        "uci",
+        "cg"
+      ],
+      "research_ids": [
+        "A3",
+        "A4",
+        "B4"
+      ],
+      "evidence_ids": [
+        "NR-005",
+        "TD-009"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "pdsch",
+      "term": "PDSCH",
+      "full": "Physical Downlink Shared Channel",
+      "category": "PHY",
+      "status": "nr",
+      "definition": "承载下行共享信道数据。",
+      "relevance": "条件响应仍需明确实际资源、MCS、TBS、DMRS 和 HARQ。",
+      "related": [
+        "dci",
+        "dmrs",
+        "response-window"
+      ],
+      "research_ids": [
+        "C1"
+      ],
+      "evidence_ids": [
+        "NR-005",
+        "TD-004"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "srs",
+      "term": "SRS",
+      "full": "Sounding Reference Signal",
+      "category": "PHY",
+      "status": "nr",
+      "definition": "用于上行信道探测等目的的参考信号。",
+      "relevance": "提前 sounding 可能减少调度等待，但有资源成本和预测误差。",
+      "related": [
+        "dmrs",
+        "mimo",
+        "pusch"
+      ],
+      "research_ids": [
+        "A3"
+      ],
+      "evidence_ids": [
+        "NR-005",
+        "TD-009"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "dmrs",
+      "term": "DMRS",
+      "full": "Demodulation Reference Signal",
+      "category": "PHY",
+      "status": "nr",
+      "definition": "为解调提供信道估计参考。",
+      "relevance": "跨 slot 共享或密度调整受信道变化和相位连续性约束。",
+      "related": [
+        "srs",
+        "mimo",
+        "pusch",
+        "pdsch"
+      ],
+      "research_ids": [
+        "A3"
+      ],
+      "evidence_ids": [
+        "NR-005",
+        "TD-009"
+      ],
+      "aliases": [
+        "DM-RS"
+      ]
+    },
+    {
+      "id": "mimo",
+      "term": "MIMO",
+      "full": "Multiple-Input Multiple-Output",
+      "category": "PHY",
+      "status": "general",
+      "definition": "利用多天线进行空间复用、波束赋形或分集。",
+      "relevance": "UL burst 需评估 rank、预编码、用户配对和遮挡。",
+      "related": [
+        "srs",
+        "dmrs",
+        "multi-trp"
+      ],
+      "research_ids": [
+        "A3",
+        "B3"
+      ],
+      "evidence_ids": [
+        "NR-005"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "multi-trp",
+      "term": "Multi-TRP",
+      "full": "Multiple Transmission and Reception Points",
+      "category": "PHY",
+      "status": "nr",
+      "definition": "利用多个收发点提供覆盖、容量或可靠性相关能力。",
+      "relevance": "不同部署的适用方向与能力不同。",
+      "related": [
+        "mimo",
+        "harq",
+        "srs"
+      ],
+      "research_ids": [
+        "A4",
+        "B3"
+      ],
+      "evidence_ids": [
+        "NR-005"
+      ],
+      "aliases": [
+        "multi TRP"
+      ]
+    },
+    {
+      "id": "phr",
+      "term": "PHR",
+      "full": "Power Headroom Report",
+      "category": "MAC",
+      "status": "nr",
+      "definition": "报告与 UE 发射功率余量相关的信息。",
+      "relevance": "宽带 UL 受总功率与持续发射能力限制。",
+      "related": [
+        "sul",
+        "pusch",
+        "scmc"
+      ],
+      "research_ids": [
+        "A4"
+      ],
+      "evidence_ids": [
+        "NR-003"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "drx",
+      "term": "DRX",
+      "full": "Discontinuous Reception",
+      "category": "Energy",
+      "status": "nr",
+      "definition": "通过配置接收与非连续监听行为降低 UE 功耗。",
+      "relevance": "compute-aware 节能必须与优化后的 DRX 比较。",
+      "related": [
+        "pdcch",
+        "search-space",
+        "wus"
+      ],
+      "research_ids": [
+        "C2"
+      ],
+      "evidence_ids": [
+        "NR-004"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "wus",
+      "term": "WUS",
+      "full": "Wake-up Signal",
+      "category": "Energy",
+      "status": "study",
+      "definition": "用于触发或辅助设备恢复接收活动的信号类机制。",
+      "relevance": "已有 NR 相关机制；低功耗 WUS 的版本和 6G 候选需核实。",
+      "related": [
+        "drx",
+        "pdcch",
+        "response-window"
+      ],
+      "research_ids": [
+        "C2",
+        "A5"
+      ],
+      "evidence_ids": [
+        "NR-004",
+        "6G-001",
+        "TD-005"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "response-window",
+      "term": "Conditional DL Response Window",
+      "full": "条件下行响应窗口",
+      "category": "AI",
+      "status": "hypothesis",
+      "definition": "本项目候选：上行请求之后约定可能的下行响应时段。",
+      "relevance": "区分软监听窗口与硬预留，明确实际 grant、超时、提前返回和回退。",
+      "related": [
+        "transaction",
+        "deadline",
+        "sps",
+        "wus",
+        "dci"
+      ],
+      "research_ids": [
+        "C1",
+        "C2"
+      ],
+      "evidence_ids": [
+        "TD-004",
+        "IP-001",
+        "IP-002"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "ssb",
+      "term": "SSB",
+      "full": "Synchronization Signal / PBCH Block",
+      "category": "Access",
+      "status": "nr",
+      "definition": "包含同步信号和 PBCH 的信号块。",
+      "relevance": "稀疏或按需同步、载波激活的候选设计需核验。",
+      "related": [
+        "prach",
+        "scmc",
+        "wus"
+      ],
+      "research_ids": [
+        "A5"
+      ],
+      "evidence_ids": [
+        "6G-001"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "prach",
+      "term": "PRACH",
+      "full": "Physical Random Access Channel",
+      "category": "Access",
+      "status": "nr",
+      "definition": "传输随机接入前导的物理信道。",
+      "relevance": "主要用于接入和特定恢复过程，不必每轮 VLA 请求重新接入。",
+      "related": [
+        "ssb",
+        "sr"
+      ],
+      "research_ids": [
+        "A5"
+      ],
+      "evidence_ids": [
+        "6G-001"
+      ],
+      "aliases": []
+    }
+  ]
+}
