@@ -69,3 +69,31 @@ class TransactionTests(unittest.TestCase):
         p["guard_ms"] = p["deadline_ms"]
         with self.assertRaises(ValueError):
             simulate(p, CONFIG)
+
+    def test_classical_policy_integration(self):
+        profile = copy.deepcopy(PROFILES[1])
+        cfg = dict(CONFIG, rounds=6, compute_servers=1)
+        default = simulate(profile, cfg, include_trace=True)
+        explicit = simulate(profile, dict(cfg, queue_policy={"compute": "fcfs"}), include_trace=True)
+        self.assertEqual(default["trace"], explicit["trace"])
+        self.assertEqual(default["latency_ms"], explicit["latency_ms"])
+        self.assertEqual(default["stages"], explicit["stages"])
+        alternate = simulate(profile, dict(cfg, queue_policy={"compute": "sjf"}), include_trace=True)
+        self.assertEqual(alternate["model"], "three_stage_classical_queue")
+        self.assertEqual(default["transactions"], alternate["transactions"])
+        for a, b in zip(default["trace"], alternate["trace"]):
+            self.assertEqual(a["id"], b["id"])
+            self.assertEqual(a["arrival_ms"], b["arrival_ms"])
+            self.assertEqual(a["service_ms"], b["service_ms"])
+            self.assertEqual(a["deadline_ms"], b["deadline_ms"])
+            for s in ("ul", "compute", "dl"):
+                t = b["stages"][s]
+                self.assertGreaterEqual(t["start_ms"], t["ready_ms"])
+                self.assertAlmostEqual(t["end_ms"]-t["start_ms"], b["service_ms"][s])
+        intervals = sorted((j["stages"]["compute"]["start_ms"], j["stages"]["compute"]["end_ms"]) for j in alternate["trace"])
+        for a, b in zip(intervals, intervals[1:]):
+            self.assertLessEqual(a[1], b[0])
+        self.assertEqual(alternate, simulate(profile, dict(cfg, queue_policy={"compute": "sjf"}), include_trace=True))
+        for bad in (None, [], {"invalid": "fcfs"}, {"ul": "unknown"}, {"dl": []}):
+            with self.assertRaises(ValueError):
+                simulate(profile, dict(cfg, queue_policy=bad))

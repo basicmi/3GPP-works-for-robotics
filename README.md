@@ -6,6 +6,10 @@
 - [研究总览](docs/research/overview.md) · [NR/6G 基线](docs/research/baseline.md) · [A UL-centric](docs/research/track-a.md) · [B Deadline-aware](docs/research/track-b.md) · [C Inference-aware](docs/research/track-c.md)
 - [工作组](docs/research/groups.md) · [证据登记册](docs/research/evidence.md) · [专利](docs/research/patents.md) · [实验](docs/research/evaluation.md) · [Roadmap](docs/research/roadmap.md)
 
+## V0.3.2 Classical Queue Library
+
+Reusable non-preemptive service pools, default FCFS and optional idealized SJF, per-stage configuration, stable ordering and resource accounting. Existing dashboard fixtures are unchanged and checked in CI. Generic textbook queue disciplines only; no new radio mechanism or candidate comparison is published. See [simulation guide](sim/README.md).
+
 ## V0.3.1 Public Simulation Dashboard
 
 - Static dashboard at #simulation for three fixed toy queue fixtures: latency CDF, pool utilization, queue time, transaction trace and deadline statistics. No custom trace import or private experiment integration.
