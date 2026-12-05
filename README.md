@@ -6,6 +6,12 @@
 - [研究总览](docs/research/overview.md) · [NR/6G 基线](docs/research/baseline.md) · [A UL-centric](docs/research/track-a.md) · [B Deadline-aware](docs/research/track-b.md) · [C Inference-aware](docs/research/track-c.md)
 - [工作组](docs/research/groups.md) · [证据登记册](docs/research/evidence.md) · [专利](docs/research/patents.md) · [实验](docs/research/evaluation.md) · [Roadmap](docs/research/roadmap.md)
 
+## V0.2 Research Explorer
+
+- [Evidence method](docs/research/evidence-method.md) · [Traffic contract](docs/research/traffic-contract.md)
+- Machine-readable evidence, research IDs and synthetic profiles in docs/data/. Evidence status is independent of verification; pending does not establish a technical claim.
+- Portal route: #explorer. V0.2 does not contain a full event simulator.
+
 ## Repository layout
 
 - docs/: GitHub Pages site, canonical Markdown, catalog and assets
