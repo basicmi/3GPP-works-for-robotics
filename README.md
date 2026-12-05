@@ -6,6 +6,12 @@
 - [研究总览](docs/research/overview.md) · [NR/6G 基线](docs/research/baseline.md) · [A UL-centric](docs/research/track-a.md) · [B Deadline-aware](docs/research/track-b.md) · [C Inference-aware](docs/research/track-c.md)
 - [工作组](docs/research/groups.md) · [证据登记册](docs/research/evidence.md) · [专利](docs/research/patents.md) · [实验](docs/research/evaluation.md) · [Roadmap](docs/research/roadmap.md)
 
+## V0.3.0 Public Simulation Foundation
+
+Generic three-stage FCFS queue engine, synthetic workload generation, per-stage timing, latency quantiles, deadline statistics and reproducible tests. No new PHY/MAC procedure or candidate policy. Run `python3 sim/transaction.py --profile R1-edge-vla`. See [baseline instructions](experiments/baseline/README.md).
+
+**Public disclosure boundary:** [publication policy](PUBLICATION_POLICY.md). Potentially patentable or uncertain research must not be uploaded, including draft branches and experiment outputs. Existing historical content requires separate review.
+
 ## V0.2.5 Source Research Center
 
 - Dedicated TDoc/CR and patent index at #sources, direct record URLs (#source/IP-003), filters and source review notes. Five patent selected-claim readings, four secondary TDoc index reviews, one official Rel-19 LP-WUS CR registry check.
