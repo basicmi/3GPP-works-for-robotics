@@ -31,6 +31,7 @@ const url='http://127.0.0.1:4173/docs/';
   await page.locator('#article h1').waitFor({state:'visible'});
   assert.match(await page.locator('#article h1').textContent(),/UL-centric/);
   assert(await page.locator('#article-toc button').count()>0);
+  await page.locator('#article .reader-figure img').waitFor({state:'visible'});
   await page.locator('#article-toc button').first().click();
   const catalog=await (await fetch(url+'catalog.json')).json();
   for(const d of catalog){await page.locator('nav a[href="#'+d.id+'"]').click();await page.locator('#article a.source[href="'+d.path+'"]').waitFor({state:'visible'});assert.equal(await page.locator('#article a.source').getAttribute('href'),d.path);}
