@@ -77,6 +77,13 @@
     "path": "research/evidence-method.md"
   },
   {
+    "id": "source-review",
+    "title": "原始资料核查与仿真基线",
+    "group": "标准化",
+    "summary": "专利部分权利要求、TDoc 核查队列及 E09/E10 公平基线",
+    "path": "research/source-review.md"
+  },
+  {
     "id": "evaluation",
     "title": "评估体系与实验计划",
     "group": "实验室",
