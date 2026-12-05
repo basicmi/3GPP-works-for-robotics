@@ -6,6 +6,11 @@
 - [研究总览](docs/research/overview.md) · [NR/6G 基线](docs/research/baseline.md) · [A UL-centric](docs/research/track-a.md) · [B Deadline-aware](docs/research/track-b.md) · [C Inference-aware](docs/research/track-c.md)
 - [工作组](docs/research/groups.md) · [证据登记册](docs/research/evidence.md) · [专利](docs/research/patents.md) · [实验](docs/research/evaluation.md) · [Roadmap](docs/research/roadmap.md)
 
+## V0.2.5 Source Research Center
+
+- Dedicated TDoc/CR and patent index at #sources, direct record URLs (#source/IP-003), filters and source review notes. Five patent selected-claim readings, four secondary TDoc index reviews, one official Rel-19 LP-WUS CR registry check.
+- See [Source review and simulation gates](docs/research/source-review.md). No new 6G agreement, full claim chart, family or legal-status verification. Original 6G ZIP unavailable in this review.
+
 ## V0.2.4 Procedure Studio
 
 - Seven procedures, 21 explanatory paths and 101 ordered events in docs/data/procedures.json. NR baseline, candidate and exception paths; step/play controls, actor state snapshots, source links and module deep links.
