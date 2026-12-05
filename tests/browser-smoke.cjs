@@ -27,6 +27,17 @@ const url='http://127.0.0.1:4173/docs/';
   assert.match(await page.locator('#article h1').textContent(),/UL-centric/);
   const catalog=await (await fetch(url+'catalog.json')).json();
   for(const d of catalog){await page.locator('nav a[href="#'+d.id+'"]').click();await page.locator('#article a.source[href="'+d.path+'"]').waitFor({state:'visible'});assert.equal(await page.locator('#article a.source').getAttribute('href'),d.path);}
+  await page.locator('nav a[href="#explorer"]').click();
+  await page.locator('#evidence-rows tr').first().waitFor({state:'visible'});
+  assert.equal(await page.locator('#research-detail details').count(),15);
+  await page.locator('#track-filter').selectOption('C');
+  await page.locator('#research-filter').selectOption('C1');
+  assert.equal(await page.locator('#research-detail details').count(),1);
+  await page.locator('#domain-filter').selectOption('Patent');
+  assert.match(await page.locator('#evidence-rows').textContent(),/CN120787461A/);
+  await page.locator('#verification-filter').selectOption('verified');
+  assert.match(await page.locator('#evidence-rows').textContent(),/没有匹配记录/);
+  assert.equal(await page.locator('#traffic-profiles .traffic-card').count(),3);
   await page.setViewportSize({width:390,height:844});
   await page.goto(url+'#home');
   await page.locator('#tracks .track').last().waitFor({state:'visible'});

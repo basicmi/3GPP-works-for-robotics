@@ -1,0 +1,543 @@
+[
+  {
+    "id": "NR-001",
+    "document": "TS 38.321",
+    "domain": "NR",
+    "group": "RAN2",
+    "topic": "DSR",
+    "status": "normative",
+    "verification": "verified",
+    "version": "18.8.0",
+    "section": "5.4.9; 6.1.3.72",
+    "url": "https://www.etsi.org/deliver/etsi_ts/138300_138399/138321/18.08.00_60/ts_138321v180800p.pdf",
+    "claim": "DSR reports buffered LCG delay status; remaining time derives from PDCP discard timers. MAC CE contains LCG presence, remaining time and buffer size.",
+    "research_ids": [
+      "B1",
+      "B2",
+      "B4",
+      "C3"
+    ],
+    "checked_on": "2026-12-05"
+  },
+  {
+    "id": "NR-002",
+    "document": "TS 38.321",
+    "domain": "NR",
+    "group": "RAN2",
+    "topic": "HARQ and TB lifecycle",
+    "status": "normative",
+    "verification": "pending",
+    "version": "18.8.0",
+    "section": "5.3.2; 5.4.2; 5.4.3",
+    "url": "https://www.etsi.org/deliver/etsi_ts/138300_138399/138321/18.08.00_60/ts_138321v180800p.pdf",
+    "claim": "Review HARQ entity, process, multiplexing and assembly; verify exact expiry and NDI behavior before proposing changes.",
+    "research_ids": [
+      "A2",
+      "B2",
+      "B3",
+      "C4"
+    ],
+    "checked_on": null
+  },
+  {
+    "id": "NR-003",
+    "document": "TS 38.321",
+    "domain": "NR",
+    "group": "RAN2",
+    "topic": "SR / BSR / PHR",
+    "status": "normative",
+    "verification": "pending",
+    "version": "18.8.0",
+    "section": "5.4.4–5.4.6",
+    "url": "https://www.etsi.org/deliver/etsi_ts/138300_138399/138321/18.08.00_60/ts_138321v180800p.pdf",
+    "claim": "Compare resource request and power reporting procedures; exact constraints pending.",
+    "research_ids": [
+      "A4",
+      "B1",
+      "C3"
+    ],
+    "checked_on": null
+  },
+  {
+    "id": "NR-004",
+    "document": "TS 38.321",
+    "domain": "NR",
+    "group": "RAN2",
+    "topic": "DRX / non-dynamic scheduling",
+    "status": "normative",
+    "verification": "pending",
+    "version": "18.8.0",
+    "section": "5.7; 5.8",
+    "url": "https://www.etsi.org/deliver/etsi_ts/138300_138399/138321/18.08.00_60/ts_138321v180800p.pdf",
+    "claim": "Review DRX and configured scheduling as strong baselines.",
+    "research_ids": [
+      "A5",
+      "B4",
+      "B5",
+      "C1",
+      "C2"
+    ],
+    "checked_on": null
+  },
+  {
+    "id": "NR-005",
+    "document": "TS 38.213 / 38.214",
+    "domain": "NR",
+    "group": "RAN1",
+    "topic": "SBFD / control / PUSCH",
+    "status": "lead",
+    "verification": "pending",
+    "version": null,
+    "section": null,
+    "url": "https://portal.3gpp.org/",
+    "claim": "Locate Rel-19 SBFD CRs and applicable UE half-duplex constraints, control and data resource mappings.",
+    "research_ids": [
+      "A1",
+      "A3",
+      "A4",
+      "B3",
+      "B5"
+    ],
+    "checked_on": null
+  },
+  {
+    "id": "NR-006",
+    "document": "TS 38.331",
+    "domain": "NR",
+    "group": "RAN2",
+    "topic": "CA / SCell / SUL configuration",
+    "status": "lead",
+    "verification": "pending",
+    "version": null,
+    "section": null,
+    "url": "https://portal.3gpp.org/",
+    "claim": "Trace carrier activation and configuration; avoid assuming SCMC equivalence.",
+    "research_ids": [
+      "A2",
+      "A5"
+    ],
+    "checked_on": null
+  },
+  {
+    "id": "NR-007",
+    "document": "TS 38.300",
+    "domain": "NR",
+    "group": "RAN2",
+    "topic": "XR traffic assistance / PDU Set",
+    "status": "lead",
+    "verification": "pending",
+    "version": "18.5.0",
+    "section": "16.15.4.2",
+    "url": "https://www.etsi.org/deliver/etsi_ts/138300_138399/138300/18.05.00_60/ts_138300v180500p.pdf",
+    "claim": "Verify PDU Set and UE assistance scopes, including burst timing and discard.",
+    "research_ids": [
+      "B1",
+      "B2",
+      "B4",
+      "C1",
+      "C3",
+      "C4"
+    ],
+    "checked_on": null
+  },
+  {
+    "id": "6G-001",
+    "document": "TR 38.760-1",
+    "domain": "6G",
+    "group": "RAN1",
+    "topic": "6G radio study",
+    "status": "study",
+    "verification": "metadata_verified",
+    "version": null,
+    "section": null,
+    "url": "https://portal.3gpp.org/desktopmodules/Specifications/SpecificationDetails.aspx?specificationId=4448",
+    "claim": "Official registry confirms Rel-20 draft and RAN1 responsibility; no specific technical agreement verified.",
+    "research_ids": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5"
+    ],
+    "checked_on": "2026-12-05"
+  },
+  {
+    "id": "6G-002",
+    "document": "TR 38.760-2",
+    "domain": "6G",
+    "group": "RAN2",
+    "topic": "6G radio study",
+    "status": "study",
+    "verification": "metadata_verified",
+    "version": null,
+    "section": null,
+    "url": "https://portal.3gpp.org/desktopmodules/Specifications/SpecificationDetails.aspx?specificationId=4474",
+    "claim": "Official registry confirms Rel-20 draft and RAN2 responsibility; no specific technical agreement verified.",
+    "research_ids": [
+      "A2",
+      "B1",
+      "B2",
+      "B4",
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5"
+    ],
+    "checked_on": "2026-12-05"
+  },
+  {
+    "id": "TD-001",
+    "document": "R1-2601573",
+    "domain": "6G",
+    "group": "RAN1",
+    "topic": "SCMC / duplex",
+    "status": "lead",
+    "verification": "pending",
+    "version": null,
+    "section": null,
+    "url": "https://www.3gpp.org/ftp/tsg_ran/WG1_RL1/",
+    "claim": "Prior discussion lead; meeting #124 and topic require original TDoc and agreement verification.",
+    "research_ids": [
+      "A1",
+      "A2",
+      "A5"
+    ],
+    "checked_on": null
+  },
+  {
+    "id": "TD-002",
+    "document": "R1-2600298",
+    "domain": "6G",
+    "group": "RAN1",
+    "topic": "SCMC / duplex symbol",
+    "status": "lead",
+    "verification": "pending",
+    "version": null,
+    "section": null,
+    "url": "https://www.3gpp.org/ftp/tsg_ran/WG1_RL1/",
+    "claim": "Prior discussion lead; meeting #124 and topic require original TDoc and agreement verification.",
+    "research_ids": [
+      "A1",
+      "A2"
+    ],
+    "checked_on": null
+  },
+  {
+    "id": "TD-003",
+    "document": "R1-2603347",
+    "domain": "6G",
+    "group": "RAN1",
+    "topic": "modular DCI / multicarrier",
+    "status": "lead",
+    "verification": "pending",
+    "version": null,
+    "section": null,
+    "url": "https://www.3gpp.org/ftp/tsg_ran/WG1_RL1/",
+    "claim": "Prior discussion lead; meeting #124bis and topic require original TDoc and agreement verification.",
+    "research_ids": [
+      "A2",
+      "B5",
+      "C1"
+    ],
+    "checked_on": null
+  },
+  {
+    "id": "TD-004",
+    "document": "R1-2603348",
+    "domain": "6G",
+    "group": "RAN1",
+    "topic": "joint UL/DL scheduling",
+    "status": "lead",
+    "verification": "pending",
+    "version": null,
+    "section": null,
+    "url": "https://www.3gpp.org/ftp/tsg_ran/WG1_RL1/",
+    "claim": "Prior discussion lead; meeting #124bis and topic require original TDoc and agreement verification.",
+    "research_ids": [
+      "B4",
+      "C1",
+      "C4"
+    ],
+    "checked_on": null
+  },
+  {
+    "id": "TD-005",
+    "document": "R1-2603421",
+    "domain": "6G",
+    "group": "RAN1",
+    "topic": "two-stage DCI / monitoring",
+    "status": "lead",
+    "verification": "pending",
+    "version": null,
+    "section": null,
+    "url": "https://www.3gpp.org/ftp/tsg_ran/WG1_RL1/",
+    "claim": "Prior discussion lead; meeting #124bis and topic require original TDoc and agreement verification.",
+    "research_ids": [
+      "B5",
+      "C1",
+      "C2"
+    ],
+    "checked_on": null
+  },
+  {
+    "id": "TD-006",
+    "document": "R1-2601048",
+    "domain": "6G",
+    "group": "RAN1",
+    "topic": "UL control / HARQ",
+    "status": "lead",
+    "verification": "pending",
+    "version": null,
+    "section": null,
+    "url": "https://www.3gpp.org/ftp/tsg_ran/WG1_RL1/",
+    "claim": "Prior discussion lead; meeting #124 and topic require original TDoc and agreement verification.",
+    "research_ids": [
+      "B1",
+      "B2",
+      "C3"
+    ],
+    "checked_on": null
+  },
+  {
+    "id": "TD-007",
+    "document": "R1-2601938",
+    "domain": "6G",
+    "group": "RAN1",
+    "topic": "predictive SR",
+    "status": "lead",
+    "verification": "pending",
+    "version": null,
+    "section": null,
+    "url": "https://www.3gpp.org/ftp/tsg_ran/WG1_RL1/",
+    "claim": "Prior discussion lead; meeting #124bis and topic require original TDoc and agreement verification.",
+    "research_ids": [
+      "A3",
+      "B1",
+      "C3"
+    ],
+    "checked_on": null
+  },
+  {
+    "id": "TD-008",
+    "document": "R1-2600124",
+    "domain": "6G",
+    "group": "RAN1",
+    "topic": "SR / UCI",
+    "status": "lead",
+    "verification": "pending",
+    "version": null,
+    "section": null,
+    "url": "https://www.3gpp.org/ftp/tsg_ran/WG1_RL1/",
+    "claim": "Prior discussion lead; meeting #124 and topic require original TDoc and agreement verification.",
+    "research_ids": [
+      "B1"
+    ],
+    "checked_on": null
+  },
+  {
+    "id": "TD-009",
+    "document": "R1-2603018",
+    "domain": "6G",
+    "group": "RAN1",
+    "topic": "UL DMRS / cross-slot",
+    "status": "lead",
+    "verification": "pending",
+    "version": null,
+    "section": null,
+    "url": "https://www.3gpp.org/ftp/tsg_ran/WG1_RL1/",
+    "claim": "Prior discussion lead; meeting #124bis and topic require original TDoc and agreement verification.",
+    "research_ids": [
+      "A3",
+      "A4"
+    ],
+    "checked_on": null
+  },
+  {
+    "id": "IP-001",
+    "document": "WO2025227545A1",
+    "domain": "Patent",
+    "group": "IP",
+    "topic": "distributed inference",
+    "status": "lead",
+    "verification": "pending",
+    "version": null,
+    "section": null,
+    "url": "https://patents.google.com/patent/WO2025227545A1/en",
+    "claim": "Unverified patent lead; check publication identity, priority, family and claims. No novelty conclusion.",
+    "research_ids": [
+      "C1",
+      "C3",
+      "C5"
+    ],
+    "checked_on": null
+  },
+  {
+    "id": "IP-002",
+    "document": "CN120787461A",
+    "domain": "Patent",
+    "group": "IP",
+    "topic": "paired UL/DL",
+    "status": "lead",
+    "verification": "pending",
+    "version": null,
+    "section": null,
+    "url": "https://patents.google.com/patent/CN120787461A/en",
+    "claim": "Unverified patent lead; check publication identity, priority, family and claims. No novelty conclusion.",
+    "research_ids": [
+      "C1"
+    ],
+    "checked_on": null
+  },
+  {
+    "id": "IP-003",
+    "document": "WO2023245481A1",
+    "domain": "Patent",
+    "group": "IP",
+    "topic": "deadline HARQ",
+    "status": "lead",
+    "verification": "pending",
+    "version": null,
+    "section": null,
+    "url": "https://patents.google.com/patent/WO2023245481A1/en",
+    "claim": "Unverified patent lead; check publication identity, priority, family and claims. No novelty conclusion.",
+    "research_ids": [
+      "B2"
+    ],
+    "checked_on": null
+  },
+  {
+    "id": "IP-004",
+    "document": "US11552746B2",
+    "domain": "Patent",
+    "group": "IP",
+    "topic": "cross-carrier retransmission",
+    "status": "lead",
+    "verification": "pending",
+    "version": null,
+    "section": null,
+    "url": "https://patents.google.com/patent/US11552746B2/en",
+    "claim": "Unverified patent lead; check publication identity, priority, family and claims. No novelty conclusion.",
+    "research_ids": [
+      "A2"
+    ],
+    "checked_on": null
+  },
+  {
+    "id": "IP-005",
+    "document": "US20230217304A1",
+    "domain": "Patent",
+    "group": "IP",
+    "topic": "predictive buffer report",
+    "status": "lead",
+    "verification": "pending",
+    "version": null,
+    "section": null,
+    "url": "https://patents.google.com/patent/US20230217304A1/en",
+    "claim": "Unverified patent lead; check publication identity, priority, family and claims. No novelty conclusion.",
+    "research_ids": [
+      "B1",
+      "C3"
+    ],
+    "checked_on": null
+  },
+  {
+    "id": "IP-006",
+    "document": "US20260075459A1",
+    "domain": "Patent",
+    "group": "IP",
+    "topic": "UL burst prediction",
+    "status": "lead",
+    "verification": "pending",
+    "version": null,
+    "section": null,
+    "url": "https://patents.google.com/patent/US20260075459A1/en",
+    "claim": "Unverified patent lead; check publication identity, priority, family and claims. No novelty conclusion.",
+    "research_ids": [
+      "A3",
+      "C3"
+    ],
+    "checked_on": null
+  },
+  {
+    "id": "IP-007",
+    "document": "WO2026102169A1",
+    "domain": "Patent",
+    "group": "IP",
+    "topic": "DSR enhancement",
+    "status": "lead",
+    "verification": "pending",
+    "version": null,
+    "section": null,
+    "url": "https://patents.google.com/patent/WO2026102169A1/en",
+    "claim": "Unverified patent lead; check publication identity, priority, family and claims. No novelty conclusion.",
+    "research_ids": [
+      "B1"
+    ],
+    "checked_on": null
+  },
+  {
+    "id": "IP-008",
+    "document": "WO2025209956A1",
+    "domain": "Patent",
+    "group": "IP",
+    "topic": "PDU Set prioritization",
+    "status": "lead",
+    "verification": "pending",
+    "version": null,
+    "section": null,
+    "url": "https://patents.google.com/patent/WO2025209956A1/en",
+    "claim": "Unverified patent lead; check publication identity, priority, family and claims. No novelty conclusion.",
+    "research_ids": [
+      "B1",
+      "B2"
+    ],
+    "checked_on": null
+  },
+  {
+    "id": "IP-009",
+    "document": "WO2025010020A1",
+    "domain": "Patent",
+    "group": "IP",
+    "topic": "duplex power saving",
+    "status": "lead",
+    "verification": "pending",
+    "version": null,
+    "section": null,
+    "url": "https://patents.google.com/patent/WO2025010020A1/en",
+    "claim": "Unverified patent lead; check publication identity, priority, family and claims. No novelty conclusion.",
+    "research_ids": [
+      "A1",
+      "C2"
+    ],
+    "checked_on": null
+  },
+  {
+    "id": "IP-010",
+    "document": "EP4690588A1",
+    "domain": "Patent",
+    "group": "IP",
+    "topic": "conditional cross-carrier HARQ",
+    "status": "lead",
+    "verification": "pending",
+    "version": null,
+    "section": null,
+    "url": "https://patents.google.com/patent/EP4690588A1/en",
+    "claim": "Unverified patent lead; check publication identity, priority, family and claims. No novelty conclusion.",
+    "research_ids": [
+      "A2",
+      "B2"
+    ],
+    "checked_on": null
+  }
+]

@@ -1,0 +1,85 @@
+{
+  "schema_version": "0.2",
+  "units": {
+    "time": "ms",
+    "payload": "bytes",
+    "probability": "fraction"
+  },
+  "profiles": [
+    {
+      "id": "R1-edge-vla",
+      "provenance": "synthetic",
+      "source": "V0.1 discussion illustrative assumptions",
+      "ue_count": 1,
+      "deployment": "edge",
+      "arrival": {
+        "kind": "periodic",
+        "period_ms": 100,
+        "jitter_ms": 0
+      },
+      "ul_bytes": 1000000,
+      "dl_bytes": 1024,
+      "compute": {
+        "kind": "constant",
+        "min_ms": 60,
+        "mode_ms": 60,
+        "max_ms": 60
+      },
+      "deadline_ms": 100,
+      "action_step_ms": 20,
+      "actions_remaining": 5,
+      "guard_ms": 0,
+      "seed": 42
+    },
+    {
+      "id": "R2-dense-edge",
+      "provenance": "synthetic",
+      "source": "Stress-test hypothesis; not a measurement",
+      "ue_count": 20,
+      "deployment": "edge",
+      "arrival": {
+        "kind": "periodic",
+        "period_ms": 100,
+        "jitter_ms": 10
+      },
+      "ul_bytes": 500000,
+      "dl_bytes": 1024,
+      "compute": {
+        "kind": "triangular",
+        "min_ms": 20,
+        "mode_ms": 45,
+        "max_ms": 80
+      },
+      "deadline_ms": 120,
+      "action_step_ms": 20,
+      "actions_remaining": 6,
+      "guard_ms": 5,
+      "seed": 42
+    },
+    {
+      "id": "R3-split",
+      "provenance": "synthetic",
+      "source": "Illustrative split inference tensor workload",
+      "ue_count": 10,
+      "deployment": "split",
+      "arrival": {
+        "kind": "periodic",
+        "period_ms": 100,
+        "jitter_ms": 15
+      },
+      "ul_bytes": 524288,
+      "dl_bytes": 2048,
+      "compute": {
+        "kind": "triangular",
+        "min_ms": 15,
+        "mode_ms": 35,
+        "max_ms": 70
+      },
+      "deadline_ms": 100,
+      "action_step_ms": 20,
+      "actions_remaining": 5,
+      "guard_ms": 5,
+      "seed": 42
+    }
+  ]
+}

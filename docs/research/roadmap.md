@@ -3,7 +3,7 @@
 | 版本 | 目标 | 验收 |
 |---|---|---|
 | V0.1 | 技术文档、研究门户、证据索引、解析工具与 CI | 导航、链接、数据与测试 |
-| V0.2 | TDoc evidence matrix 与 traffic schema | 原文版本/条款/状态可追溯 |
+| V0.2 | TDoc evidence matrix 与 traffic schema | 证据索引、核验分级、研究关联及合成 traffic schema；原文核查持续推进 |
 | V0.3 | 多 UE 离散事件事务仿真 | 固定 seed、baseline、E09/E10 |
 | V0.4 | Deadline HARQ/CG 与状态机 | E05/E06/E07、异常回归 |
 | V0.5 | UL-centric SCMC/SBFD | E01–E04、RF 假设 |
@@ -20,4 +20,4 @@ Title、agenda、source/date、problem、traffic assumptions、NR baseline、6G 
 Markdown 是知识源，前端读取同一文件。研究 ID A/B/C、实验 ID E01–E12 保持稳定。数据必须注明 synthetic / measured / derived、单位、来源、许可证或使用限制。仿真结果需关联代码 SHA 和配置。不要上传未经授权的 TDoc、客户数据、密钥或私有创新材料。
 
 ## PR 规则
-每次独立 PR；CI 验证 JSON、文档路径、相对链接、脚本语法、基础数值测试。浏览器 smoke test 为后续增强；合并前检查内容及部署。未经核验的证据保持 pending。项目暂未指定开源许可证，公开可读不意味着授予任意再利用权限。
+每次独立 PR；CI 验证 JSON、文档路径、相对链接、脚本语法、基础数值测试。浏览器 smoke test 覆盖新增交互；合并前检查内容及部署。未经核验的证据保持 pending。项目暂未指定开源许可证，公开可读不意味着授予任意再利用权限。

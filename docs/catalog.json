@@ -56,11 +56,25 @@
     "path": "research/patents.md"
   },
   {
+    "id": "evidence-method",
+    "title": "证据矩阵规范",
+    "group": "标准化",
+    "summary": "核验等级、证据关联与原始资料工作流",
+    "path": "research/evidence-method.md"
+  },
+  {
     "id": "evaluation",
     "title": "评估体系与实验计划",
     "group": "实验室",
     "summary": "业务模型、基线、KPI 与实验矩阵",
     "path": "research/evaluation.md"
+  },
+  {
+    "id": "traffic-contract",
+    "title": "机器人业务模型契约",
+    "group": "实验室",
+    "summary": "可机器读取的参考场景及 trace 定义",
+    "path": "research/traffic-contract.md"
   },
   {
     "id": "roadmap",
