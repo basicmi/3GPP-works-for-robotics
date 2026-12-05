@@ -6,6 +6,10 @@
 - [研究总览](docs/research/overview.md) · [NR/6G 基线](docs/research/baseline.md) · [A UL-centric](docs/research/track-a.md) · [B Deadline-aware](docs/research/track-b.md) · [C Inference-aware](docs/research/track-c.md)
 - [工作组](docs/research/groups.md) · [证据登记册](docs/research/evidence.md) · [专利](docs/research/patents.md) · [实验](docs/research/evaluation.md) · [Roadmap](docs/research/roadmap.md)
 
+## V0.2.1 Research Workbench
+
+Editorial research homepage, conceptual SVG architecture, data-driven research metrics and P0 topics, document TOC, evidence filters, direct topic links and analytical transaction timeline. No external assets or framework. All visual diagrams are conceptual, not measured results.
+
 ## V0.2 Research Explorer
 
 - [Evidence method](docs/research/evidence-method.md) · [Traffic contract](docs/research/traffic-contract.md)
