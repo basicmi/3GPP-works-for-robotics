@@ -1,0 +1,442 @@
+{
+  "schema_version": "0.2.3",
+  "scope": "Research comparison derived from existing project notes; not a new standards survey. Evidence verification is separate from mechanism labels. Study rows are leads, not agreements.",
+  "modules": [
+    {
+      "id": "access",
+      "title": "Initial Access",
+      "subtitle": "接入、同步与载波准备",
+      "groups": "RAN1 / RAN2 / RAN4",
+      "nr": [
+        "SSB、PRACH、2-step/4-step RA",
+        "已连接 UE 的 SCell activation、同步与恢复"
+      ],
+      "study": [
+        "稀疏或按需同步信号",
+        "Anchor-assisted carrier preparation"
+      ],
+      "gap": "机器人通常维持连接；问题是宽带载波从低活跃状态恢复的准备延迟，不是每次推理重新随机接入。",
+      "research_ids": [
+        "A5"
+      ],
+      "experiment_ids": [
+        "E02"
+      ],
+      "concept_ids": [
+        "ssb",
+        "prach",
+        "scmc",
+        "wus"
+      ],
+      "nr_evidence": [
+        "NR-006"
+      ],
+      "study_evidence": [
+        "6G-001",
+        "6G-002",
+        "TD-001"
+      ],
+      "candidate": "分别量化激活、同步、TA、beam readiness；对照保持活跃载波的能耗。",
+      "gate": "若现有载波激活和跟踪过程满足 burst 期限，不新增接入过程。",
+      "kpi": "激活与同步准备时间、失败恢复、能耗",
+      "stage": "hypothesis"
+    },
+    {
+      "id": "dl-control",
+      "title": "DL Control",
+      "subtitle": "下行控制信号与调度信息",
+      "groups": "RAN1 / RAN2",
+      "nr": [
+        "PDCCH、CORESET、Search Space、DCI",
+        "Cross-carrier scheduling 与监测配置"
+      ],
+      "study": [
+        "Modular / container DCI",
+        "Two-stage DCI、多 TB/载波与联合 UL/DL 调度"
+      ],
+      "gap": "持续 UL 与 DL 控制监测冲突；复杂控制信息可能增加紧急小数据的交付时间。",
+      "research_ids": [
+        "A1",
+        "B5",
+        "C1",
+        "C2"
+      ],
+      "experiment_ids": [
+        "E08"
+      ],
+      "concept_ids": [
+        "pdcch",
+        "dci",
+        "coreset",
+        "search-space",
+        "two-stage-dci"
+      ],
+      "nr_evidence": [
+        "NR-005",
+        "NR-004"
+      ],
+      "study_evidence": [
+        "TD-003",
+        "TD-004",
+        "TD-005",
+        "6G-001"
+      ],
+      "candidate": "比较紧凑单阶段与两阶段控制路径；明确第二阶段失败时的回退、监测机会和独立可执行 grant。",
+      "gate": "若已有 DCI 配置组合能在同等控制资源下满足期限，不添加新格式。",
+      "kpi": "PDCCH BLER、blocking、控制比特、调度时延",
+      "stage": "hypothesis"
+    },
+    {
+      "id": "ul-control",
+      "title": "UL Control",
+      "subtitle": "上行资源请求与控制反馈",
+      "groups": "RAN1 / RAN2",
+      "nr": [
+        "SR、BSR、DSR、PHR",
+        "PUCCH/UCI 与已有 grant/CG"
+      ],
+      "study": [
+        "多比特或预测型 SR",
+        "小载荷 UCI、SR 与其他 UCI 的组合"
+      ],
+      "gap": "缓冲数据的 DSR 不等于未来 encoder 输出或整个推理事务的动态无线预算。",
+      "research_ids": [
+        "B1",
+        "C3"
+      ],
+      "experiment_ids": [
+        "E05",
+        "E11"
+      ],
+      "concept_ids": [
+        "sr",
+        "bsr",
+        "dsr",
+        "pucch",
+        "uci",
+        "predictive-sr"
+      ],
+      "nr_evidence": [
+        "NR-001",
+        "NR-003"
+      ],
+      "study_evidence": [
+        "TD-006",
+        "TD-007",
+        "TD-008"
+      ],
+      "candidate": "研究数据预计到达窗口和期限的量化表达，优先复用 SR/UCI；比较 MAC CE 与 L1 指示。",
+      "gate": "若优化后的 DSR、预测型 SR 或 CG 已达到同样收益，则不引入新信号。",
+      "kpi": "SR-to-grant、误分类、控制开销、空闲预留",
+      "stage": "hypothesis"
+    },
+    {
+      "id": "scheduling",
+      "title": "Scheduling & CG",
+      "subtitle": "动态与预配置调度",
+      "groups": "RAN1 / RAN2 / SA2",
+      "nr": [
+        "Dynamic grant、CG、SPS",
+        "XR 多 occasion 与资源释放相关机制"
+      ],
+      "study": [
+        "多时隙、多 TB、多载波调度",
+        "Joint UL/DL 候选设计"
+      ],
+      "gap": "结果生成时间不确定，固定 DL offset 或周期性资源可能浪费资源或错过时限。",
+      "research_ids": [
+        "B4",
+        "C1",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "experiment_ids": [
+        "E07",
+        "E09",
+        "E11",
+        "E12"
+      ],
+      "concept_ids": [
+        "cg",
+        "sps",
+        "dci",
+        "response-window",
+        "transaction"
+      ],
+      "nr_evidence": [
+        "NR-004",
+        "NR-007"
+      ],
+      "study_evidence": [
+        "TD-003",
+        "TD-004",
+        "6G-002"
+      ],
+      "candidate": "区分 soft monitoring window 与 hard reservation；定义实际 occasion 激活、资源选择与取消。",
+      "gate": "先与有预测能力的动态调度、优化 SPS/CG 比较；仅证明实现算法不足时才考虑协议增强。",
+      "kpi": "按时交付、资源利用率、响应等待、取消开销",
+      "stage": "hypothesis"
+    },
+    {
+      "id": "harq",
+      "title": "HARQ & TB Lifecycle",
+      "subtitle": "重传、组包与状态一致性",
+      "groups": "RAN1 / RAN2",
+      "nr": [
+        "异步自适应 HARQ、NDI、RV、soft buffer",
+        "MAC PDU 组装与 PDCP discard"
+      ],
+      "study": [
+        "HARQ 过程和反馈简化方向",
+        "多载波上下文组织待研究"
+      ],
+      "gap": "数据已经进入 HARQ 后可能失效；停止调度不等于发送接收双方同步释放，混合期限 TB 还可能损害其他业务。",
+      "research_ids": [
+        "A2",
+        "B2",
+        "B3",
+        "C4"
+      ],
+      "experiment_ids": [
+        "E06",
+        "E12"
+      ],
+      "concept_ids": [
+        "harq",
+        "ndi",
+        "rv",
+        "tb",
+        "lcp",
+        "deadline"
+      ],
+      "nr_evidence": [
+        "NR-002",
+        "NR-001"
+      ],
+      "study_evidence": [
+        "TD-006",
+        "TD-001",
+        "6G-002"
+      ],
+      "candidate": "研究 validity、abort/replace、迟到反馈、NDI 与跨载波状态；评估 deadline-homogeneous TB。",
+      "gate": "若常规停止重传及现有进程复用已经满足需求，不新增 expiry 信令。",
+      "kpi": "按时成功率、废弃资源、进程占用、状态失配",
+      "stage": "hypothesis"
+    },
+    {
+      "id": "mimo",
+      "title": "MIMO & Reference Signals",
+      "subtitle": "空间传输、探测与参考信号",
+      "groups": "RAN1 / RAN4",
+      "nr": [
+        "UL codebook / non-codebook、SRS",
+        "DMRS、Multi-TRP 等传输能力"
+      ],
+      "study": [
+        "UL DMRS/OCC、跨 slot PUSCH 的研究线索",
+        "参考信号共享与刷新机制候选"
+      ],
+      "gap": "突发感知数据到达之前，网络可能尚未完成 sounding、rank/precoder 和资源准备。",
+      "research_ids": [
+        "A3",
+        "A4",
+        "B3"
+      ],
+      "experiment_ids": [
+        "E03",
+        "E04",
+        "E06"
+      ],
+      "concept_ids": [
+        "mimo",
+        "srs",
+        "dmrs",
+        "pusch",
+        "multi-trp"
+      ],
+      "nr_evidence": [
+        "NR-005"
+      ],
+      "study_evidence": [
+        "TD-009",
+        "6G-001"
+      ],
+      "candidate": "比较 AP SRS 与 burst-coupled preparation，约束相位连续性、信道变化及功率。",
+      "gate": "若现有 SRS trigger 与调度配置已提供相同准备能力，不定义新的 RS。",
+      "kpi": "UL goodput、RS overhead、信道估计误差",
+      "stage": "hypothesis"
+    },
+    {
+      "id": "aggregation",
+      "title": "Spectrum Aggregation / SCMC",
+      "subtitle": "频谱聚合与载波结构",
+      "groups": "RAN1 / RAN2 / RAN4",
+      "nr": [
+        "CA、SUL、cross-carrier scheduling",
+        "Serving cell 与 HARQ 实体关联"
+      ],
+      "study": [
+        "SCMC / virtual cell 候选框架",
+        "Anchor/non-anchor 与跨载波映射研究线索"
+      ],
+      "gap": "控制、覆盖与大带宽数据的功能不同；多载波切换时需要保持控制可靠性与 TB 身份。",
+      "research_ids": [
+        "A2",
+        "A4",
+        "A5"
+      ],
+      "experiment_ids": [
+        "E02",
+        "E04"
+      ],
+      "concept_ids": [
+        "ca",
+        "sul",
+        "scmc",
+        "harq",
+        "phr"
+      ],
+      "nr_evidence": [
+        "NR-006",
+        "NR-002"
+      ],
+      "study_evidence": [
+        "TD-001",
+        "TD-002",
+        "6G-002"
+      ],
+      "candidate": "比较功能型载波分工、按需激活和跨载波 HARQ 上下文；验证 RF 并发与功率预算。",
+      "gate": "若现有 CA/SUL 与优化调度能实现同样增益，不把功能分工单独标准化。",
+      "kpi": "激活开销、控制时延、边缘吞吐、软缓冲状态",
+      "stage": "hypothesis"
+    },
+    {
+      "id": "duplex",
+      "title": "Duplex / SBFD",
+      "subtitle": "双工与 UL-centric 资源布局",
+      "groups": "RAN1 / RAN2 / RAN4",
+      "nr": [
+        "TDD/FDD 与 Rel-19 SBFD",
+        "半双工 UE 的收发限制"
+      ],
+      "study": [
+        "Native duplex symbol、灵活资源组织候选",
+        "UL/DL carrier association 研究线索"
+      ],
+      "gap": "宽 UL 可能与自身关键 DL 控制接收冲突；gNB SBFD 不代表同一 UE 可同时收发。",
+      "research_ids": [
+        "A1",
+        "A2"
+      ],
+      "experiment_ids": [
+        "E01"
+      ],
+      "concept_ids": [
+        "sbfd",
+        "tdd",
+        "cli",
+        "scmc",
+        "pdcch"
+      ],
+      "nr_evidence": [
+        "NR-005"
+      ],
+      "study_evidence": [
+        "TD-001",
+        "TD-002",
+        "6G-001"
+      ],
+      "candidate": "在同频谱和功率约束下对照 UL-heavy TDD、SBFD、监听 gap 与异频 anchor；检查 CLI 和 RF 能力。",
+      "gate": "若现有 TDD/SBFD 配置与监测 gap 足够，不引入新的双工符号或信令。",
+      "kpi": "UL goodput、DL deadline miss、CLI、控制可达率",
+      "stage": "hypothesis"
+    },
+    {
+      "id": "energy",
+      "title": "Power Saving",
+      "subtitle": "终端监听与按需唤醒",
+      "groups": "RAN1 / RAN2",
+      "nr": [
+        "C-DRX、PDCCH skipping、SSSG switching",
+        "SCell dormancy 与已有节能配置"
+      ],
+      "study": [
+        "LP-WUS、on-demand signal 研究方向",
+        "更灵活的控制监测候选"
+      ],
+      "gap": "计算等待期可能存在节能窗口，但其他业务、HARQ、移动性与提前完成事件可能要求保持可达。",
+      "research_ids": [
+        "A5",
+        "C2"
+      ],
+      "experiment_ids": [
+        "E10"
+      ],
+      "concept_ids": [
+        "drx",
+        "wus",
+        "pdcch",
+        "search-space",
+        "response-window"
+      ],
+      "nr_evidence": [
+        "NR-004",
+        "NR-006"
+      ],
+      "study_evidence": [
+        "TD-005",
+        "6G-001",
+        "6G-002"
+      ],
+      "candidate": "比较连续监听、优化 DRX 和计算完成触发 WUS；考虑误唤醒、漏检、主接收机启动及 fallback。",
+      "gate": "同等按时可靠性下若优化 DRX 已足够，则无需新的计算感知信令。",
+      "kpi": "接收机能耗、wake latency、miss、false wake",
+      "stage": "hypothesis"
+    },
+    {
+      "id": "coverage",
+      "title": "Coverage & UL Power",
+      "subtitle": "覆盖、功率和宽带发射",
+      "groups": "RAN1 / RAN4",
+      "nr": [
+        "功率控制、PHR、PUSCH/PUCCH repetition",
+        "SUL、低码率、DFT-s-OFDM 等能力"
+      ],
+      "study": [
+        "新频段链路预算与 UL 波形/参考信号研究",
+        "多载波功率控制的适用条件待核验"
+      ],
+      "gap": "固定总发射功率下扩大带宽会降低平均 PSD；关键控制和持续上行可能受 RF/热限制。",
+      "research_ids": [
+        "A4",
+        "A2",
+        "B3"
+      ],
+      "experiment_ids": [
+        "E04",
+        "E06"
+      ],
+      "concept_ids": [
+        "phr",
+        "sul",
+        "pusch",
+        "mimo",
+        "multi-trp"
+      ],
+      "nr_evidence": [
+        "NR-003",
+        "NR-005",
+        "NR-006"
+      ],
+      "study_evidence": [
+        "6G-001",
+        "TD-009"
+      ],
+      "candidate": "建立总功率、带宽、链路预算与重复传输的联合评估；区分不同 UE 能力。",
+      "gate": "若现有功率控制、载波选择及重复传输即可满足要求，则不新增 PHR 或波形机制。",
+      "kpi": "cell-edge goodput、发射功率、能耗、覆盖",
+      "stage": "hypothesis"
+    }
+  ]
+}

@@ -35,6 +35,13 @@
     "path": "research/track-c.md"
   },
   {
+    "id": "technology-matrix",
+    "title": "NR / 6G 技术演进矩阵",
+    "group": "标准化",
+    "summary": "十个技术模块的基线、研究线索、缺口和验证条件",
+    "path": "research/technology-matrix.md"
+  },
+  {
     "id": "groups",
     "title": "工作组与规范落点",
     "group": "标准化",
