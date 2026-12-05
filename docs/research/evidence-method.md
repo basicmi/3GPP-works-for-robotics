@@ -6,7 +6,7 @@
 | verification | 含义 |
 |---|---|
 | verified | 固定版本、具体条款及记录的事实已核对 |
-| metadata_verified | 仅官方登记、责任组等元数据已核对 |
+| metadata_verified | 仅官方登记、责任组或公开专利书目信息已核对 |
 | pending | 线索未进行原始文件或权利要求核验 |
 
 status 单独表示 normative、study 或 lead；pending 记录绝不可当成已验证规范结论。所有候选研究点处于 hypothesis。后续增加 proposal/agreement 前必须具备原始会议文档、版本和具体段落。不得将 FL summary 中的公司候选当作最终 agreement。
@@ -17,6 +17,9 @@ status 单独表示 normative、study 或 lead；pending 记录绝不可当成�
 - [TR 38.760-2](https://portal.3gpp.org/desktopmodules/Specifications/SpecificationDetails.aspx?specificationId=4474)：官方登记为 Rel-20 draft、RAN2 负责。
 
 核验日期 2026-12-05。两个 TR 仅核对登记信息，没有确认最新技术正文或 agreements。
+
+## V0.2.5 阅读记录
+[Source review](source-review.md) 区分官方 CR 登记、第三方 TDoc 索引、部分公开权利要求阅读与未核查线索。第三方索引不能提升 6G 原文核验等级。
 
 ## 工作流
 1. 从原始 TDoc archive 获取公开可访问版本，记录 meeting、agenda、版本、来源。

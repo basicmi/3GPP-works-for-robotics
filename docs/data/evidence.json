@@ -370,17 +370,17 @@
     "group": "IP",
     "topic": "distributed inference",
     "status": "lead",
-    "verification": "pending",
+    "verification": "metadata_verified",
     "version": null,
     "section": null,
     "url": "https://patents.google.com/patent/WO2025227545A1/en",
-    "claim": "Unverified patent lead; check publication identity, priority, family and claims. No novelty conclusion.",
+    "claim": "Publication identity and bibliographic fields checked in Google Patents; selected published claims summarized in Source Center. Not a full claim or legal-status review.",
     "research_ids": [
       "C1",
       "C3",
       "C5"
     ],
-    "checked_on": null
+    "checked_on": "2026-12-05"
   },
   {
     "id": "IP-002",
@@ -389,15 +389,15 @@
     "group": "IP",
     "topic": "paired UL/DL",
     "status": "lead",
-    "verification": "pending",
+    "verification": "metadata_verified",
     "version": null,
     "section": null,
     "url": "https://patents.google.com/patent/CN120787461A/en",
-    "claim": "Unverified patent lead; check publication identity, priority, family and claims. No novelty conclusion.",
+    "claim": "Publication identity and bibliographic fields checked in Google Patents; selected published claims summarized in Source Center. Not a full claim or legal-status review.",
     "research_ids": [
       "C1"
     ],
-    "checked_on": null
+    "checked_on": "2026-12-05"
   },
   {
     "id": "IP-003",
@@ -406,15 +406,15 @@
     "group": "IP",
     "topic": "deadline HARQ",
     "status": "lead",
-    "verification": "pending",
+    "verification": "metadata_verified",
     "version": null,
     "section": null,
     "url": "https://patents.google.com/patent/WO2023245481A1/en",
-    "claim": "Unverified patent lead; check publication identity, priority, family and claims. No novelty conclusion.",
+    "claim": "Publication identity and bibliographic fields checked in Google Patents; selected published claims summarized in Source Center. Not a full claim or legal-status review.",
     "research_ids": [
       "B2"
     ],
-    "checked_on": null
+    "checked_on": "2026-12-05"
   },
   {
     "id": "IP-004",
@@ -423,15 +423,15 @@
     "group": "IP",
     "topic": "cross-carrier retransmission",
     "status": "lead",
-    "verification": "pending",
+    "verification": "metadata_verified",
     "version": null,
     "section": null,
     "url": "https://patents.google.com/patent/US11552746B2/en",
-    "claim": "Unverified patent lead; check publication identity, priority, family and claims. No novelty conclusion.",
+    "claim": "Publication identity and bibliographic fields checked in Google Patents; selected published claims summarized in Source Center. Not a full claim or legal-status review.",
     "research_ids": [
       "A2"
     ],
-    "checked_on": null
+    "checked_on": "2026-12-05"
   },
   {
     "id": "IP-005",
@@ -440,16 +440,16 @@
     "group": "IP",
     "topic": "predictive buffer report",
     "status": "lead",
-    "verification": "pending",
+    "verification": "metadata_verified",
     "version": null,
     "section": null,
     "url": "https://patents.google.com/patent/US20230217304A1/en",
-    "claim": "Unverified patent lead; check publication identity, priority, family and claims. No novelty conclusion.",
+    "claim": "Publication identity and bibliographic fields checked in Google Patents; selected published claims summarized in Source Center. Not a full claim or legal-status review.",
     "research_ids": [
       "B1",
       "C3"
     ],
-    "checked_on": null
+    "checked_on": "2026-12-05"
   },
   {
     "id": "IP-006",
@@ -539,5 +539,23 @@
       "B2"
     ],
     "checked_on": null
+  },
+  {
+    "id": "NR-008",
+    "document": "TS 38.211 CR 0182 rev1",
+    "domain": "NR",
+    "group": "RAN1",
+    "topic": "Rel-19 LP-WUS OOK symbol correction",
+    "status": "normative",
+    "verification": "metadata_verified",
+    "version": "19.3.0 → 19.4.0",
+    "section": null,
+    "url": "https://portal.3gpp.org/ChangeRequests.aspx?q=1&release=194&versionId=98970",
+    "claim": "Official CR register lists R1-2603460 agreed at RAN1#124-bis and RP-261342 approved at RAN#112, for NR_LPWUS-Core. Confirms existing Rel-19 work; CR text and full LP-WUS procedures not reviewed.",
+    "research_ids": [
+      "C2",
+      "A5"
+    ],
+    "checked_on": "2026-12-05"
   }
 ]
