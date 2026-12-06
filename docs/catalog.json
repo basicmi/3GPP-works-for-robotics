@@ -14,6 +14,13 @@
     "path": "research/baseline.md"
   },
   {
+    "id": "research-plan",
+    "title": "研究计划",
+    "group": "研究进展",
+    "summary": "Track B 后续轮次、交付物与公开评审问题",
+    "path": "research/plan.md"
+  },
+  {
     "id": "research-progress",
     "title": "研究进展",
     "group": "研究进展",

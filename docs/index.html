@@ -1,14 +1,25 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Independent NR and 6G PHY/MAC research for robotics and closed-loop AI"><title>Robotics Radio Lab | 6G Research Workbench</title><link rel="stylesheet" href="assets/style.css?v=progress-2"><script src="assets/app.js?v=progress-2" defer></script><script src="assets/explorer.js" defer></script><script src="assets/workbench.js" defer></script><script src="assets/concepts.js" defer></script><script src="assets/technology.js" defer></script><script src="assets/procedures.js" defer></script><script src="assets/sources.js" defer></script><script src="assets/simulation.js" defer></script></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Independent NR and 6G PHY/MAC research for robotics and closed-loop AI"><title>Robotics Radio Lab | 6G Research Workbench</title><link rel="stylesheet" href="assets/style.css?v=research-review-1"><script src="assets/app.js?v=research-review-1" defer></script><script src="assets/explorer.js" defer></script><script src="assets/workbench.js" defer></script><script src="assets/concepts.js" defer></script><script src="assets/technology.js" defer></script><script src="assets/procedures.js" defer></script><script src="assets/sources.js" defer></script><script src="assets/simulation.js" defer></script></head>
 <body>
 <a class="skip-link" href="#main-content">跳到主要内容</a>
-<header class="topbar"><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M7 30V10h9a6 6 0 0 1 0 12H7m9 0 7 8M25 10v20m5-15 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>ROBOTICS RADIO LAB</strong><small>6G · PHY / MAC RESEARCH</small></span></a><div class="toplinks"><a href="#research-progress">研究进展</a><a href="#explorer">Evidence Explorer</a><a href="#sandbox">Sandbox</a><a class="github-link" href="https://github.com/basicmi/3GPP-works-for-robotics">GitHub <span aria-hidden="true">↗</span></a></div></header>
+<header class="topbar"><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M7 30V10h9a6 6 0 0 1 0 12H7m9 0 7 8M25 10v20m5-15 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>ROBOTICS RADIO LAB</strong><small>6G · PHY / MAC RESEARCH</small></span></a><div class="toplinks"><a href="#research-plan">研究计划</a><a href="#research-progress">研究进展</a><a href="#explorer">Evidence Explorer</a><a href="#sandbox">Sandbox</a><a class="github-link" href="https://github.com/basicmi/3GPP-works-for-robotics">GitHub <span aria-hidden="true">↗</span></a></div></header>
 <div class="layout">
 <aside><div class="sidebar-head"><span class="eyebrow">RESEARCH LIBRARY</span><span class="version">V0.3.1</span></div><label class="search-label" for="search">全站检索</label><div class="search-shell"><input id="search" type="search" placeholder="HARQ / SCMC / WUS…" autocomplete="off"><kbd>/</kbd></div><nav id="nav" aria-label="研究文档"><a href="#home">研究工作台</a><a href="#explorer">Research Explorer</a><a href="#sandbox">交互实验室</a><a href="#concepts">技术概念图谱</a><a href="#technology">NR / 6G 技术演进</a><a href="#procedures">PHY/MAC 过程实验室</a><a href="#sources">TDoc / 专利研究中心</a><a href="#simulation">通用仿真 Dashboard</a></nav><div class="side-note"><span class="live-dot"></span><strong>Independent research</strong><p>非 3GPP 官方项目。研究假设、证据核验与规范状态分开记录。</p></div></aside>
 <main id="main-content" tabindex="-1">
 <section id="results" hidden aria-live="polite"></section>
-<section id="research-progress" class="surface-panel">
+<section id="research-plan" class="surface-panel research-snapshot">
+<h1>研究计划</h1>
+<p>2026 年 12 月 6 日讨论稿。建议分三轮推进 Track B 的官方资料核验。</p>
+<ol>
+<li>Round 04 · 追踪 RLC 自主重传计数相关 CR，逐项核对会议处置和规范版本。</li>
+<li>Round 05 · 对读 Fast ARQ 与控制反馈的跨组联络函，整理上下行时间线。</li>
+<li>Round 06 · 对照调度信息、CG/SPS 和 DCI，整理版本差异与跨组依赖。</li>
+</ol>
+<p><a href="https://github.com/basicmi/3GPP-works-for-robotics/blob/main/docs/research/plan.md">阅读完整计划与评审问题 ↗</a> · <a href="#research-progress">查看研究进展</a></p>
+</section>
+<section id="research-progress" class="surface-panel research-snapshot">
 <h1>研究进展</h1>
+<p>已发布两轮公开报告，<a href="#research-plan">查看后续研究计划</a>。</p>
 <h2>Round 03 · Rel-19 RLC 恢复与计数</h2>
 <p>RAN2 #130 记录了自主重传应增加 RETX_COUNT。针对一次触发涉及多个分段时如何计数，后续 CR 在已核对的会议清单中仍为 postponed。</p>
 <p><a href="https://github.com/basicmi/3GPP-works-for-robotics/blob/main/docs/research/round-03.md">阅读 Round 03 公开技术报告 ↗</a></p>

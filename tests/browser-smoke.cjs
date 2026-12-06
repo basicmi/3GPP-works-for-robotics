@@ -21,7 +21,12 @@ const url='http://127.0.0.1:4173/docs/';
   await page.route('**/catalog.json',async route=>{await catalogGate;await route.continue();});
   await page.route('**/research/overview.md',async route=>{await overviewGate;await route.continue();});
   await page.setViewportSize({width:390,height:844});
-  await page.goto(url+'#research-progress');
+  await page.goto(url+'#research-plan');
+  const planSnapshot=page.locator('#research-plan');
+  await planSnapshot.getByRole('heading',{name:'研究计划'}).waitFor({state:'visible'});
+  assert.match(await planSnapshot.textContent(),/Round 04/);
+  assert.equal(await page.locator('#hero').isVisible(),false);
+  await planSnapshot.getByRole('link',{name:'查看研究进展'}).click();
   const snapshot=page.locator('#research-progress');
   await snapshot.getByRole('heading',{name:/Round 03/}).waitFor({state:'visible'});
   assert.match(await snapshot.textContent(),/RETX_COUNT/);
@@ -40,6 +45,13 @@ const url='http://127.0.0.1:4173/docs/';
    await article.getByRole('link',{name:'返回研究进展'}).click();
    await article.getByRole('heading',{name:'研究进展',exact:true}).waitFor({state:'visible'});
   }
+  await article.getByRole('link',{name:'查看研究计划'}).click();
+  await article.getByRole('heading',{name:'研究计划',exact:true}).waitFor({state:'visible'});
+  assert.equal(await article.getByRole('heading',{name:/^Round 0[456]/}).count(),3);
+  assert.equal(await article.getByRole('link',{name:'公开评审与勘误'}).getAttribute('href'),
+   'https://github.com/basicmi/3GPP-works-for-robotics/issues');
+  await article.getByRole('link',{name:'查看已发布的研究进展'}).click();
+  await article.getByRole('heading',{name:'研究进展',exact:true}).waitFor({state:'visible'});
   releaseOverview();
   await page.unrouteAll({behavior:'wait'});
   await page.setViewportSize({width:1440,height:900});
