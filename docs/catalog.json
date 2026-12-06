@@ -14,6 +14,27 @@
     "path": "research/baseline.md"
   },
   {
+    "id": "research-progress",
+    "title": "研究进展",
+    "group": "研究进展",
+    "summary": "Track B 各轮公开研究摘要与技术报告",
+    "path": "research/progress.md"
+  },
+  {
+    "id": "research-round-03",
+    "title": "Round 03 · RLC 恢复与计数",
+    "group": "研究进展",
+    "summary": "Rel-19 自主重传、RETX_COUNT 与后续 CR",
+    "path": "research/round-03.md"
+  },
+  {
+    "id": "research-round-02",
+    "title": "Round 02 · Track B 技术研究",
+    "group": "研究进展",
+    "summary": "Fast ARQ、PDCCH 可靠性、DSR、CG 与 DCI",
+    "path": "research/round-02.md"
+  },
+  {
     "id": "track-a",
     "title": "A · UL-centric Radio",
     "group": "核心研究",

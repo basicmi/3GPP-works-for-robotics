@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id);
 let catalog=[], bodies=new Map();
 const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
 function inline(target,text){
- const pattern=/\[([^\]]+)\]\((https:\/\/[^\s)]+|[a-zA-Z0-9_./-]+\.md)\)/g;
+ const pattern=/\[([^\]]+)\]\((https:\/\/[^\s)]+|[a-zA-Z0-9_./-]+\.md|#[a-z0-9-]+)\)/g;
  let start=0;for(const m of text.matchAll(pattern)){target.append(document.createTextNode(text.slice(start,m.index)));const a=el('a',m[1]);a.href=m[2];target.append(a);start=m.index+m[0].length;}target.append(document.createTextNode(text.slice(start)));
 }
 function renderMarkdown(text){
