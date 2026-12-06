@@ -14,6 +14,35 @@ const url='http://127.0.0.1:4173/docs/';
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   page.on('response',r=>{if(r.url().startsWith(url)&&r.status()>=400)errors.push(r.status()+' '+r.url());});
+  // Open the shared link while the catalog and an unrelated document are stalled.
+  let releaseCatalog, releaseOverview;
+  const catalogGate=new Promise(resolve=>{releaseCatalog=resolve;});
+  const overviewGate=new Promise(resolve=>{releaseOverview=resolve;});
+  await page.route('**/catalog.json',async route=>{await catalogGate;await route.continue();});
+  await page.route('**/research/overview.md',async route=>{await overviewGate;await route.continue();});
+  await page.setViewportSize({width:390,height:844});
+  await page.goto(url+'#research-progress');
+  const snapshot=page.locator('#research-progress');
+  await snapshot.getByRole('heading',{name:/Round 03/}).waitFor({state:'visible'});
+  assert.match(await snapshot.textContent(),/RETX_COUNT/);
+  assert.match(await snapshot.textContent(),/Fast ARQ/);
+  assert.equal(await snapshot.locator('a[href*="/blob/main/docs/research/round-"]').count(),2);
+  assert.equal(await page.locator('#hero').isVisible(),false);
+  releaseCatalog();
+  const article=page.locator('#article');
+  await article.getByRole('heading',{name:'研究进展',exact:true}).waitFor({state:'visible'});
+  assert.equal(await snapshot.isVisible(),false);
+  assert(await article.locator('h1').evaluate(h=>h.getBoundingClientRect().top<innerHeight));
+  for(const [round, text] of [['03','RETX_COUNT'],['02','Fast ARQ']]){
+   await article.getByRole('link',{name:'阅读 Round '+round+' 技术报告'}).click();
+   await article.locator('h1').filter({hasText:'Round '+round}).waitFor({state:'visible'});
+   assert.match(await article.textContent(),new RegExp(text));
+   await article.getByRole('link',{name:'返回研究进展'}).click();
+   await article.getByRole('heading',{name:'研究进展',exact:true}).waitFor({state:'visible'});
+  }
+  releaseOverview();
+  await page.unrouteAll({behavior:'wait'});
+  await page.setViewportSize({width:1440,height:900});
   await page.goto(url);
   await page.locator('#tracks .track').last().waitFor({state:'visible'});
   assert.equal(await page.locator('#tracks .track').count(),3);
